@@ -5,6 +5,8 @@ from urllib.parse import urlparse
 
 import requests
 
+from src import retry
+
 HEADERS = {"User-Agent": "affiliate-clip/0.1"}
 MAX_CHARS = 12000
 
@@ -73,7 +75,7 @@ def fetch_page(url: str) -> tuple[str, str] | None:
 
 
 def search_urls(topic: str, api_key: str, model: str) -> list[str]:
-    r = requests.post(
+    r = retry.post(
         f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
         headers={"x-goog-api-key": api_key},
         json={
