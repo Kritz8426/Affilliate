@@ -6,3 +6,6 @@ trusted_domains:
   - edu
   - britannica.com
   - si.edu
+tts_model: gemini-3.8-flash-tts
+voice: Kore
+image_model: "@cf/black-forest-labs/flux-1-schnell"
