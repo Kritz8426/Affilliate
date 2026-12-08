@@ -5,11 +5,12 @@ from pathlib import Path
 
 import requests
 
+from src import retry
 from src.script import QuotaError
 
 
 def speak(text: str, out: Path, api_key: str, model: str, voice: str) -> float:
-    r = requests.post(
+    r = retry.post(
         f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
         headers={"x-goog-api-key": api_key},
         json={
