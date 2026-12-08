@@ -84,7 +84,7 @@ def search_urls(topic: str, api_key: str, model: str) -> list[str]:
         timeout=90,
     )
     if r.status_code == 429:
-        raise QuotaError("โควตา Gemini หมด หรือบัญชีฟรีใช้การค้นไม่ได้")
+        raise QuotaError(f"โควตา Gemini หมด หรือบัญชีฟรีใช้การค้นไม่ได้: {r.text[:800]}")
     if not r.ok:
         print(f"คำเตือน: ใช้ Google Search ไม่ได้ (HTTP {r.status_code})")
         return []
@@ -116,6 +116,7 @@ def _read(urls, trusted, want):
 
 def find_sources(product, api_key: str, model: str, trusted: list[str]) -> list[Source]:
     own = [Source(p[0], p[1], 1) for p in map(fetch_page, product.sources) if p]
+    print(f"อ่านลิงก์ในคิวได้ {len(own)}/{len(product.sources)}")
     if own:
         return own
     found = _read(search_urls(product.topic, api_key, model), trusted, 2)
