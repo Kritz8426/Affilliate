@@ -1,0 +1,8 @@
+text_model: gemini-3.8-flash
+trusted_domains:
+  - go.th
+  - ac.th
+  - gov
+  - edu
+  - britannica.com
+  - si.edu
