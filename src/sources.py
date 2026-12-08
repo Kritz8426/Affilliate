@@ -61,9 +61,12 @@ def fetch_page(url: str) -> tuple[str, str] | None:
     """คืน (URL จริงหลัง redirect, ข้อความ) หรือ None ถ้าอ่านไม่ได้"""
     try:
         r = requests.get(url, headers=HEADERS, timeout=30)
-    except requests.RequestException:
+    except requests.RequestException as exc:
+        print(f"อ่านเว็บไม่ได้ {url}: {type(exc).__name__}")
         return None
-    if not r.ok or "html" not in r.headers.get("content-type", ""):
+    kind = r.headers.get("content-type", "")
+    if not r.ok or "html" not in kind:
+        print(f"อ่านเว็บไม่ได้ {url}: HTTP {r.status_code} {kind}")
         return None
     parser = _Text()
     # เว็บไม่บอก charset: ให้เดาจากเนื้อหา กันภาษาไทยเพี้ยน
@@ -71,7 +74,10 @@ def fetch_page(url: str) -> tuple[str, str] | None:
         r.encoding = r.apparent_encoding
     parser.feed(r.text)
     text = " ".join(parser.parts)[:MAX_CHARS]
-    return (r.url, text) if len(text) >= 200 else None
+    if len(text) < 200:
+        print(f"อ่านเว็บไม่ได้ {url}: ได้ตัวหนังสือแค่ {len(text)} ตัว")
+        return None
+    return r.url, text
 
 
 def search_urls(topic: str, api_key: str, model: str) -> list[str]:
@@ -86,7 +92,8 @@ def search_urls(topic: str, api_key: str, model: str) -> list[str]:
         timeout=90,
     )
     if r.status_code == 429:
-        raise QuotaError(f"โควตา Gemini หมด หรือบัญชีฟรีใช้การค้นไม่ได้: {r.text[:800]}")
+        print(f"คำเตือน: โควตาค้นเว็บใช้ไม่ได้ จะใช้ Wikipedia แทน: {r.text[:300]}")
+        return []
     if not r.ok:
         print(f"คำเตือน: ใช้ Google Search ไม่ได้ (HTTP {r.status_code})")
         return []
