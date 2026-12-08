@@ -55,12 +55,12 @@ def test_nothing_found(monkeypatch):
         run(product())
 
 
-def test_quota_error_shows_google_reason(monkeypatch):
+def test_search_quota_falls_back(monkeypatch, capsys):
     class Reply:
         status_code = 429
         ok = False
         text = "limit: 0, model: m"
 
     monkeypatch.setattr(sources.requests, "post", lambda *a, **k: Reply())
-    with pytest.raises(sources.QuotaError, match="limit: 0"):
-        sources.search_urls("ร่ม", "k", "m")
+    assert sources.search_urls("ร่ม", "k", "m") == []
+    assert "limit: 0" in capsys.readouterr().out
