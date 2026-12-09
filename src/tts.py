@@ -4,6 +4,8 @@ import time
 import wave
 from pathlib import Path
 
+import requests  # noqa: F401  (tests ใช้ tts.requests)
+
 from src import retry
 from src.script import QuotaError
 
