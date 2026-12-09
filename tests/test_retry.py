@@ -29,3 +29,17 @@ def test_quota_is_not_retried(monkeypatch):
     waits = fake(monkeypatch, [429])
     assert retry.post("u").status_code == 429
     assert waits == []
+
+
+def test_timeout_is_retried(monkeypatch):
+    calls = iter([retry.requests.Timeout(), Reply(200)])
+
+    def post(*a, **k):
+        item = next(calls)
+        if isinstance(item, Exception):
+            raise item
+        return item
+
+    monkeypatch.setattr(retry.requests, "post", post)
+    monkeypatch.setattr(retry.time, "sleep", lambda s: None)
+    assert retry.post("u").status_code == 200
