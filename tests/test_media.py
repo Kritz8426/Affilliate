@@ -8,6 +8,11 @@ from src import images, tts
 from src.script import QuotaError
 
 
+@pytest.fixture(autouse=True)
+def no_wait(monkeypatch):
+    monkeypatch.setattr(tts.time, "sleep", lambda s: None)  # ไม่ต้องรอจริงตอนเทส
+
+
 class Reply:
     def __init__(self, status=200, data=None):
         self.status_code = status
