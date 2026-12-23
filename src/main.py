@@ -17,24 +17,26 @@ from src.tts import speak
 TIERS = {
     1: "ลิงก์ของเจ้าของ",
     2: "เว็บที่เชื่อถือได้",
-    3: "Wikipedia (ตรวจให้ละเอียด)"
+    3: "Wikipedia (ตรวจให้ละเอียด)",
 }
 
 SECRETS = (
     "GEMINI_API_KEY",
     "CF_ACCOUNT_ID",
-    "CF_API_TOKEN"
+    "CF_API_TOKEN",
 )
 
 
 def run(root: Path) -> Path:
     queue = root / "queue" / "products.yaml"
 
-    # ตรวจสอบคิวและรูปภาพก่อนเรียก API
+    # ตรวจสอบคิวและรูปภาพ
     product = next_product(load_queue(queue))
 
+    # ตรวจสอบ Secrets
     missing = [
-        name for name in SECRETS
+        name
+        for name in SECRETS
         if not os.environ.get(name)
     ]
 
@@ -48,6 +50,7 @@ def run(root: Path) -> Path:
         for name in SECRETS
     )
 
+    # โหลด Config
     config = yaml.safe_load(
         (root / "config.yaml").read_text(encoding="utf-8")
     )
@@ -63,7 +66,7 @@ def run(root: Path) -> Path:
         product,
         key,
         config["text_model"],
-        config["trusted_domains"]
+        config["trusted_domains"],
     )
 
     print("2/4 เขียนบท")
@@ -72,7 +75,7 @@ def run(root: Path) -> Path:
         product,
         docs,
         key,
-        config["text_model"]
+        config["text_model"],
     )
 
     print("3/4 ทำเสียงและภาพ")
@@ -80,24 +83,27 @@ def run(root: Path) -> Path:
     images = []
     audio = []
 
-    # รองรับรูปสินค้าหลายรูป
+    # เตรียมรูปสินค้าทั้งหมด
     product_images = product.images or [product.image]
 
     for i, scene in enumerate(script.scenes):
         sound = work / f"{i}.wav"
 
+        # สร้างเสียง
         speak(
             scene.text,
             sound,
             key,
             config["tts_model"],
-            config["voice"]
+            config["voice"],
         )
 
         audio.append(sound)
 
+        # เลือกรูปภาพ
         if scene.image_prompt is None:
-            # วนใช้รูปสินค้าตามลำดับฉาก
+
+            # วนใช้รูปสินค้าตามลำดับ
             product_image = product_images[
                 i % len(product_images)
             ]
@@ -105,44 +111,52 @@ def run(root: Path) -> Path:
             images.append(product_image)
 
         else:
-            images.append(
-                draw(
-                    scene.image_prompt,
-                    work / f"{i}.jpg",
-                    account,
-                    token,
-                    config["image_model"]
-                )
+
+            # สร้างภาพจาก Prompt
+            generated_image = draw(
+                scene.image_prompt,
+                work / f"{i}.jpg",
+                account,
+                token,
+                config["image_model"],
             )
+
+            images.append(generated_image)
 
     print("4/4 ตัดต่อ")
 
     render(
         images,
         audio,
-        [s.text for s in script.scenes],
-        out / "clip.mp4"
+        [scene.text for scene in script.scenes],
+        out / "clip.mp4",
     )
 
+    # บันทึกไฟล์ผลลัพธ์
     files = {
         "caption.txt": script.caption,
+
         "source.txt": "\n".join(
-            f"{TIERS[d.tier]}: {d.url}"
-            for d in docs
+            f"{TIERS[doc.tier]}: {doc.url}"
+            for doc in docs
         ),
+
         "link.txt": product.link,
+
         "script.txt": "\n".join(
-            s.text for s in script.scenes
+            scene.text
+            for scene in script.scenes
         ),
     }
 
-    for name, text in files.items():
+    for name, content in files.items():
         (out / name).write_text(
-            text + "\n",
-            encoding="utf-8"
+            content + "\n",
+            encoding="utf-8",
         )
 
-    # ทำเครื่องหมายว่าใช้สินค้าแล้วหลังทุกอย่างสำเร็จ
+    # ทำเครื่องหมายว่าใช้สินค้าแล้ว
+    # หลังจากทุกขั้นตอนสำเร็จเท่านั้น
     mark_used(queue, product.id)
 
     return out
