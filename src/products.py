@@ -1,39 +1,28 @@
-from dataclasses import dataclass
-from pathlib import Path
+            raise QueueError(
+                f"สินค้า {row.get('id', '?')} ต้องระบุชื่อไฟล์ใน image อย่างน้อย 1 รูป"
+            )
 
-import yaml
+        images = [
+            path.parent / "images" / filename.strip()
+            for filename in filenames
+        ]
 
+        if not row.get("used"):
+            missing_images = [image.name for image in images if not image.is_file()]
+            if missing_images:
+                raise QueueError(
+                    f"ไม่พบรูปสินค้า {', '.join(missing_images)} ใน queue/images"
+                )
 
-class QueueError(Exception):
-    pass
-
-
-@dataclass
-class Product:
-    id: str
-    name: str
-    topic: str
-    link: str
-    image: Path
-    used: bool
-    sources: list[str]
-
-
-def _read(path: Path) -> list[dict]:
-    return yaml.safe_load(path.read_text(encoding="utf-8")) or []
-
-
-def load_queue(path: Path) -> list[Product]:
-    items = []
-    for row in _read(path):
-        for key in ("id", "name", "topic", "link", "image"):
-            if not row.get(key):
-                raise QueueError(f"สินค้า {row.get('id', '?')} ขาดช่อง {key}")
-        image = path.parent / "images" / row["image"]
-        if not row.get("used") and not image.is_file():
-            raise QueueError(f"ไม่พบรูปสินค้า {row['image']} ใน queue/images")
-        items.append(Product(str(row["id"]), row["name"], row["topic"], row["link"],
-                             image, bool(row.get("used")), row.get("sources") or []))
+        items.append(Product(
+            str(row["id"]),
+            row["name"],
+            row["topic"],
+            row["link"],
+            images,
+            bool(row.get("used")),
+            row.get("sources") or [],
+        ))
     return items
 
 
