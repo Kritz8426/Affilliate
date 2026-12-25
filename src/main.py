@@ -1,4 +1,3 @@
-
 """ทำคลิป 1 ตัวจากสินค้าถัดไปในคิว: python -m src.main"""
 
 import os
@@ -11,7 +10,7 @@ from src.products import load_queue, mark_used, next_product
 from src.render import render
 from src.script import write_script
 from src.sources import find_sources
-from src.tts import speak
+from src.tts import speak_many
 
 
 TIERS = {
@@ -78,28 +77,24 @@ def run(root: Path) -> Path:
         config["text_model"],
     )
 
-    print("3/4 ทำเสียงและภาพ")
+    print("3/4 ทำเสียง (คำขอเดียวทั้งคลิป กันโควตา TTS หมด)")
+
+    audio = speak_many(
+        [scene.text for scene in script.scenes],
+        work,
+        key,
+        config["tts_model"],
+        config["voice"],
+    )
+
+    print("3.5/4 ทำภาพ")
 
     images = []
-    audio = []
 
     # เตรียมรูปสินค้าทั้งหมด
     product_images = product.images or [product.image]
 
     for i, scene in enumerate(script.scenes):
-        sound = work / f"{i}.wav"
-
-        # สร้างเสียง
-        speak(
-            scene.text,
-            sound,
-            key,
-            config["tts_model"],
-            config["voice"],
-        )
-
-        audio.append(sound)
-
         # เลือกรูปภาพ
         if scene.image_prompt is None:
 
