@@ -4,13 +4,8 @@ import wave
 
 import pytest
 
-from src import images, tts
+from src import images, tts  # noqa: F401
 from src.script import QuotaError
-
-
-@pytest.fixture(autouse=True)
-def no_wait(monkeypatch):
-    monkeypatch.setattr(tts.time, "sleep", lambda s: None)  # ไม่ต้องรอจริงตอนเทส
 
 
 class Reply:
@@ -60,3 +55,29 @@ def test_image_prompt_forbids_text(monkeypatch, tmp_path):
     out = images.draw("a cat", tmp_path / "a.jpg", "id", "t", "m")
     assert "no text, no letters, no logos" in sent["prompt"]
     assert out.read_bytes() == b"jpg"
+
+
+def test_speak_many_one_call_proportional_split(monkeypatch, tmp_path):
+    import wave as wavemod
+
+    calls = []
+
+    def fake_speak(text, out, *a):
+        calls.append(text)
+        with wavemod.open(str(out), "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(24000)
+            w.writeframes(b"\0\0" * 24000 * 10)  # 10 วินาทีรวม
+        return 10.0
+
+    monkeypatch.setattr(tts, "speak", fake_speak)
+    paths = tts.speak_many(["ab", "abcd"], tmp_path, "k", "m", "v")
+    assert len(calls) == 1 and calls[0] == "ab\n\nabcd"
+    durs = []
+    for p in paths:
+        with wavemod.open(str(p), "rb") as w:
+            durs.append(w.getnframes() / w.getframerate())
+    assert abs(durs[0] - 10 * 2 / 6) < 0.05
+    assert abs(durs[1] - 10 * 4 / 6) < 0.05
+    assert abs(sum(durs) - 10) < 0.05
