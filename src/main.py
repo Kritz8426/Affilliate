@@ -68,11 +68,12 @@ def run(root: Path) -> Path:
 
     print("2/4 เขียนบท")
 
+    models = [config["text_model"]] + list(config.get("text_model_fallbacks") or [])
     script = write_script(
         product,
         docs,
         key,
-        config["text_model"],
+        models,
     )
 
     print("3/4 ทำเสียง (คำขอเดียวทั้งคลิป กันโควตา TTS หมด)")
