@@ -86,16 +86,19 @@ def render(images: list[Path], audio: list[Path], texts: list[str], out: Path) -
         parts = []
         for i, (image, sound, text, length) in enumerate(zip(images, audio, texts, seconds)):
             (Path(tmp) / f"{i}.ass").write_text(_subtitles(text, length), encoding="utf-8")
-            # ภาพเต็มใบวางกลางจอ (ไม่ครอป ไม่ยืด) พื้นหลังเป็นภาพเดียวกันแบบเบลอ
-            graph = (
-                "[0:v]split[a][b];"
-                "[a]scale=1080:1920:force_original_aspect_ratio=increase,"
-                "crop=1080:1920,boxblur=30:2[bg];"
-                "[b]scale=1080:1920:force_original_aspect_ratio=decrease[fg];"
-                f"[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1,ass={i}.ass,format=yuv420p[v]"
-            )
-            _ffmpeg(["-loop", "1", "-framerate", "30", "-i", str(image.resolve()),
-                     "-i", str(sound.resolve()), "-filter_complex", graph,
+            if image.is_dir():  # ฉากกราฟิก: โฟลเดอร์เฟรม PNG ที่ Three.js เรนเดอร์มาแล้ว (1080x1920 อยู่แล้ว)
+                graph = f"[0:v]setsar=1,ass={i}.ass,format=yuv420p[v]"
+                in_args = ["-framerate", "30", "-i", str((image / "%05d.png").resolve())]
+            else:  # ฉากรูปนิ่ง: วางกลางจอ ไม่ครอป ไม่ยืด พื้นหลังเป็นภาพเดียวกันแบบเบลอ
+                graph = (
+                    "[0:v]split[a][b];"
+                    "[a]scale=1080:1920:force_original_aspect_ratio=increase,"
+                    "crop=1080:1920,boxblur=30:2[bg];"
+                    "[b]scale=1080:1920:force_original_aspect_ratio=decrease[fg];"
+                    f"[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1,ass={i}.ass,format=yuv420p[v]"
+                )
+                in_args = ["-loop", "1", "-framerate", "30", "-i", str(image.resolve())]
+            _ffmpeg([*in_args, "-i", str(sound.resolve()), "-filter_complex", graph,
                      "-map", "[v]", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast",
                      "-c:a", "aac", "-ar", "48000", "-t", f"{length:.3f}", f"{i}.mp4"], tmp)
             parts.append(f"file '{i}.mp4'\n")
