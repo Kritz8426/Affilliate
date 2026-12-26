@@ -1,5 +1,8 @@
 name: make-clip
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 1 * * *"  # 08:00 เวลาไทย
 permissions:
   contents: write
 concurrency: make-clip
@@ -32,6 +35,6 @@ jobs:
           git config user.name "clip-bot"
           git config user.email "clip-bot@users.noreply.github.com"
           git add queue/products.yaml
-          git commit -m "mark product used"
+          git commit -m "mark product used" || echo "ไม่มีอะไรเปลี่ยน"
           git pull --rebase
           git push
