@@ -6,10 +6,11 @@ from pathlib import Path
 import yaml
 
 from src.images import draw
-from src.products import load_queue, mark_used, next_product
+from src.products import load_queue, mark_used, next_product  # noqa: F401 (ให้ error ข้อความเดิมตอนคิวว่าง)
 from src.render import render
 from src.script import write_script
 from src.sources import find_sources
+from src.trends import fetch_trends, rank
 from src.tts import speak_many
 
 
@@ -29,8 +30,10 @@ SECRETS = (
 def run(root: Path) -> Path:
     queue = root / "queue" / "products.yaml"
 
-    # ตรวจสอบคิวและรูปภาพ
-    product = next_product(load_queue(queue))
+    # ตรวจสอบคิวและรูปภาพ แล้วเลือกตัวที่ตรงกระแสที่สุด
+    items = load_queue(queue)
+    config = yaml.safe_load((root / "config.yaml").read_text(encoding="utf-8"))
+    product = rank(items, fetch_trends(config.get("trends_url", "")))
 
     # ตรวจสอบ Secrets
     missing = [
@@ -47,11 +50,6 @@ def run(root: Path) -> Path:
     key, account, token = (
         os.environ[name].strip()
         for name in SECRETS
-    )
-
-    # โหลด Config
-    config = yaml.safe_load(
-        (root / "config.yaml").read_text(encoding="utf-8")
     )
 
     out = root / "out"
