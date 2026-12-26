@@ -2,11 +2,18 @@
   name: N20 K100 6v Encoder
   topic: DC Motor
   link: https://shopee.co.th/%E0%B8%A1%E0%B8%AD%E0%B9%80%E0%B8%95%E0%B8%AD%E0%B8%A3%E0%B9%8C-N20-K100-6v-Encoder-i.72015392.25119816896?extraParams=%7B%22display_model_id%22%3A257981383237%2C%22model_selection_logic%22%3A3%7D&image_ids=th-11134207-81ztp-mpnal5oo47pe57
-  image: 
+  image:
   - th-11134207-81ztp-mpnal5oo47pe57@resize_w450_nl.webp
   - th-11134207-81ztj-mpnal5omblkx79@resize_w450_nl.webp
   - th-11134207-81ztq-mpnal5ok7qxa13@resize_w450_nl.webp
   sources:
   - https://th.vsdmotor.com/info/dc-motors-with-encoders-a-key-step-to-high-17361213528351744.html
   - https://scma.co.th/blog/post/what-is-encoder
+  used: false
+- id: electric-toothbrush-io2
+  name: Electric Toothbrush IO2
+  topic: แก้คำนี้ให้ตรงหมวดสินค้า
+  link: https://shopee.co.th/%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88!-Oral-B-%E0%B8%AD%E0%B8%AD%E0%B8%A3%E0%B8%B1%E0%B8%A5%E0%B8%9A%E0%B8%B5-%E0%B9%81%E0%B8%9B%E0%B8%A3%E0%B8%87%E0%B8%AA%E0%B8%B5%E0%B8%9F%E0%B8%B1%E0%B8%99%E0%B9%84%E0%B8%9F%E0%B8%9F%E0%B9%89%E0%B8%B2-%E0%B9%84%E0%B8%AD%E0%B9%82%E0%B8%AD2-Electric-Toothbrush-IO2-i.78382981.42870727596?extraParams=%7B%22display_model_id%22%3A301692677989%2C%22model_selection_logic%22%3A3%7D&image_ids=th-11134207-81zth-mrlg385zomps24
+  image: ใส่ชื่อไฟล์รูปเอง
+  sources: []
   used: false
