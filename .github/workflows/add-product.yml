@@ -1,0 +1,31 @@
+name: add-product
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "วางลิงก์สินค้า Shopee หรือ TikTok ที่คุณเลือกเอง"
+        required: true
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: |
+          python -c "
+          from pathlib import Path
+          from src.autofill import add_product
+          pid = add_product(Path('queue'), '${{ inputs.url }}')
+          print(f'เพิ่มสินค้า id={pid} แล้ว ไปแก้ topic ให้ตรงใน queue/products.yaml')
+          "
+      - run: |
+          git config user.name "clip-bot"
+          git config user.email "clip-bot@users.noreply.github.com"
+          git add queue/
+          git commit -m "autofill product from link"
+          git push
