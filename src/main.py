@@ -1,10 +1,12 @@
 """ทำคลิป 1 ตัวจากสินค้าถัดไปในคิว: python -m src.main"""
 
 import os
+import wave
 from pathlib import Path
 
 import yaml
 
+from src.graphics import render_scene
 from src.images import draw
 from src.products import load_queue, mark_used, next_product  # noqa: F401 (ให้ error ข้อความเดิมตอนคิวว่าง)
 from src.render import render
@@ -12,6 +14,8 @@ from src.script import write_script
 from src.sources import find_sources
 from src.trends import fetch_trends, rank
 from src.tts import speak_many
+
+GRAPHICS_DIR = Path(__file__).resolve().parent.parent / "graphics"
 
 
 TIERS = {
@@ -93,29 +97,22 @@ def run(root: Path) -> Path:
     # เตรียมรูปสินค้าทั้งหมด
     product_images = product.images or [product.image]
 
+    # ความยาวเสียงแต่ละฉาก (ฉากกราฟิกต้องเรนเดอร์ให้พอดีเป๊ะ ไม่งั้นภาพกับเสียงไม่ตรงกัน)
+    seconds = []
+    for path in audio:
+        with wave.open(str(path), "rb") as w:
+            seconds.append(w.getnframes() / w.getframerate())
+
     for i, scene in enumerate(script.scenes):
-        # เลือกรูปภาพ
-        if scene.image_prompt is None:
-
-            # วนใช้รูปสินค้าตามลำดับ
-            product_image = product_images[
-                i % len(product_images)
-            ]
-
-            images.append(product_image)
-
+        if scene.graphic is not None:
+            # กราฟิกเคลื่อนไหว (ลูกศร/กล่องคำ/รูปทรง 3 มิติ) เรนเดอร์ด้วย Node+Three.js
+            images.append(render_scene(scene.graphic, seconds[i], work / f"{i}-frames", GRAPHICS_DIR))
+        elif scene.image_prompt is None:
+            # วนใช้รูปสินค้าตามลำดับ (ฉากสุดท้าย = รูปจริงเสมอ)
+            images.append(product_images[i % len(product_images)])
         else:
-
-            # สร้างภาพจาก Prompt
-            generated_image = draw(
-                scene.image_prompt,
-                work / f"{i}.jpg",
-                account,
-                token,
-                config["image_model"],
-            )
-
-            images.append(generated_image)
+            # เผื่อย้อนกลับ: บทรุ่นเก่าที่ยังสั่งภาพ AI แบบเดิมอยู่
+            images.append(draw(scene.image_prompt, work / f"{i}.jpg", account, token, config["image_model"]))
 
     print("4/4 ตัดต่อ")
 
