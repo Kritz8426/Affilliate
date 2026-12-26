@@ -82,7 +82,7 @@ def _prompt(product, docs):
 {refs}"""
 
 
-def write_script(product, docs, api_key: str, model: str) -> Script:
+def _write_with_model(product, docs, api_key: str, model: str) -> Script:
     prompt = _prompt(product, docs)
     error = None
     for _ in range(3):  # ครั้งแรก + ลองใหม่ 2 ครั้ง
@@ -97,9 +97,9 @@ def write_script(product, docs, api_key: str, model: str) -> Script:
             timeout=120,
         )
         if r.status_code == 429:
-            raise QuotaError("โควตา Gemini หมด")
+            raise QuotaError(f"โควตา Gemini ({model}) หมด")
         if not r.ok:
-            raise ScriptError(f"Gemini ตอบ HTTP {r.status_code}: {r.text[:300]}")
+            raise ScriptError(f"Gemini ({model}) ตอบ HTTP {r.status_code}: {r.text[:300]}")
         try:
             data = json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
             script = Script(
@@ -109,4 +109,18 @@ def write_script(product, docs, api_key: str, model: str) -> Script:
             return script
         except (KeyError, IndexError, TypeError, ValueError, ScriptError) as exc:
             error = exc
-    raise ScriptError(f"บทไม่ผ่านกฎหลังลอง 3 ครั้ง: {error}")
+    raise ScriptError(f"บท ({model}) ไม่ผ่านกฎหลังลอง 3 ครั้ง: {error}")
+
+
+def write_script(product, docs, api_key: str, models) -> Script:
+    """ลองโมเดลหลักก่อน ถ้าพัง (เซิร์ฟเวอร์ไม่ว่าง/โควตาหมด/บทไม่ผ่านกฎ) ไปลองโมเดลสำรองถัดไป"""
+    if isinstance(models, str):
+        models = [models]
+    error = None
+    for model in models:
+        try:
+            return _write_with_model(product, docs, api_key, model)
+        except (ScriptError, QuotaError) as exc:
+            print(f"โมเดล {model} ใช้ไม่ได้ ({exc}) ลองโมเดลถัดไป")
+            error = exc
+    raise ScriptError(f"ทุกโมเดลที่ตั้งไว้ใช้ไม่ได้: {error}")
