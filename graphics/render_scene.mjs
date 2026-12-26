@@ -1,0 +1,25 @@
+// เรนเดอร์ 1 ฉากกราฟิก (ลูกศร+กล่องคำ+รูปทรง 3 มิติหมุน) เป็นชุดภาพ PNG ทีละเฟรม
+// ใช้ Puppeteer คุมเวลาเองทีละเฟรม (ไม่ใช่เวลาจริงของเครื่อง) กันภาพกระตุกถ้าเครื่องช้า
+import fs from "node:fs";
+import path from "node:path";
+import puppeteer from "puppeteer";
+
+const [, , specPath, outDir, durationStr, fpsStr] = process.argv;
+const spec = JSON.parse(fs.readFileSync(specPath, "utf-8"));
+const duration = parseFloat(durationStr);
+const fps = parseInt(fpsStr, 10);
+fs.mkdirSync(outDir, { recursive: true });
+
+const browser = await puppeteer.launch({ args: ["--no-sandbox"] });
+const page = await browser.newPage();
+await page.setViewport({ width: 1080, height: 1920 });
+await page.goto("file://" + path.resolve(new URL(".", import.meta.url).pathname, "scene.html"));
+await page.evaluate((s) => window.__setup(s), spec);
+
+const totalFrames = Math.round(duration * fps);
+for (let i = 0; i < totalFrames; i++) {
+  await page.evaluate((t) => window.__tick(t), i / fps);
+  await page.screenshot({ path: path.join(outDir, `${String(i).padStart(5, "0")}.png`) });
+}
+await browser.close();
+console.log(`เรนเดอร์ ${totalFrames} เฟรมเสร็จที่ ${outDir}`);
