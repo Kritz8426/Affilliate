@@ -4,7 +4,7 @@ import wave
 
 import pytest
 
-from src import images, retry, tts  # noqa: F401
+from src import images, tts  # noqa: F401
 from src.script import QuotaError
 
 
