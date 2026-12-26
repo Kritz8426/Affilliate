@@ -5,6 +5,9 @@ on:
       url:
         description: "วางลิงก์สินค้า Shopee หรือ TikTok ที่คุณเลือกเอง"
         required: true
+      name:
+        description: "ชื่อสินค้า (ใส่เองถ้าระบบดึงชื่อจากลิงก์ไม่ได้ เช่น Shopee กันบอท)"
+        required: false
 permissions:
   contents: write
 jobs:
@@ -20,7 +23,7 @@ jobs:
           python -c "
           from pathlib import Path
           from src.autofill import add_product
-          pid = add_product(Path('queue'), '${{ inputs.url }}')
+          pid = add_product(Path('queue'), '${{ inputs.url }}', '''${{ inputs.name }}''' or None)
           print(f'เพิ่มสินค้า id={pid} แล้ว ไปแก้ topic ให้ตรงใน queue/products.yaml')
           "
       - run: |
