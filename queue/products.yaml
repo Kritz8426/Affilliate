@@ -12,12 +12,14 @@
   used: false
 - id: electric-toothbrush-io2
   name: Electric Toothbrush IO2
-  topic: แก้คำนี้ให้ตรงหมวดสินค้า
+  topic: Electric Toothbrush
   link: https://shopee.co.th/%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88!-Oral-B-%E0%B8%AD%E0%B8%AD%E0%B8%A3%E0%B8%B1%E0%B8%A5%E0%B8%9A%E0%B8%B5-%E0%B9%81%E0%B8%9B%E0%B8%A3%E0%B8%87%E0%B8%AA%E0%B8%B5%E0%B8%9F%E0%B8%B1%E0%B8%99%E0%B9%84%E0%B8%9F%E0%B8%9F%E0%B9%89%E0%B8%B2-%E0%B9%84%E0%B8%AD%E0%B9%82%E0%B8%AD2-Electric-Toothbrush-IO2-i.78382981.42870727596?extraParams=%7B%22display_model_id%22%3A301692677989%2C%22model_selection_logic%22%3A3%7D&image_ids=th-11134207-81zth-mrlg385zomps24
   image: 
   - iO2_80833872_SI09_TH_R2.webp
   - iO2_80833872_SI07_TH_R2.webp
   - iO2_80833872_SI05_TH_R2.webp
   - Rich_content_iO_2_Black_R3.webp
-  sources: []
+  sources: 
+  - https://curaprox-us.translate.goog/blogs/cura/the-history-of-the-toothbrush-and-tooth-brushing?_x_tr_sl=en&_x_tr_tl=th&_x_tr_hl=th&_x_tr_pto=tc
+  - http://oralb.com.sg/th-th/products/electric-toothbrushes/io/iO2
   used: false
