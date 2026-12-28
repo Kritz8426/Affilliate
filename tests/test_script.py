@@ -1,8 +1,10 @@
+import json
 from types import SimpleNamespace
 
 import pytest
 
-from src.script import CTA, Scene, Script, ScriptError, _prompt, validate
+from src import retry
+from src.script import CTA, Scene, Script, ScriptError, _prompt, _write_with_model, validate
 from tests.test_models import MODEL, bad
 
 
@@ -74,3 +76,17 @@ def test_prompt_lists_each_part_name_once():
     model = {"parts": [MODEL["parts"][0], {**MODEL["parts"][0], "id": "ring"}]}
     text = _prompt(SimpleNamespace(name="ร่ม"), [], model)
     assert "body: ด้ามจับ" in text and "ring: ด้ามจับ" not in text
+
+
+@pytest.mark.parametrize("closing", [
+    CTA + "ครับ", "คุณล่ะคิดยังไง " + CTA + " นะครับ", "คุณล่ะคิดยังไงครับ",
+])
+def test_code_owns_the_closing_scene(monkeypatch, closing):
+    body = {"scenes": [{"text": "ร่มมีมานานแล้วครับ", "graphic": GRAPHIC},
+                       {"text": closing, "graphic": {"view": None, "label": ""}}],
+            "caption": "ร่ม", "english_terms": []}
+    reply = {"candidates": [{"content": {"parts": [{"text": json.dumps(body)}]}}]}
+    monkeypatch.setattr(retry, "post", lambda *a, **k: SimpleNamespace(
+        status_code=200, ok=True, json=lambda: reply))
+    last = _write_with_model(SimpleNamespace(name="ร่ม"), [], "k", "m", MODEL).scenes[-1]
+    assert last.text.endswith(CTA) and last.text.count(CTA) == 1 and last.graphic is None
