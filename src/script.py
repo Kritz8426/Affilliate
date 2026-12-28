@@ -117,6 +117,12 @@ def _prompt(product, docs, model):
 {refs}"""
 
 
+def _closing(scene: Scene) -> Scene:
+    """ฉากปิดเป็นกฎตายตัว (ประโยคปิด + รูปจริง) โค้ดจัดเอง ไม่พึ่งให้ AI ทำถูก"""
+    head = scene.text.split(CTA)[0].strip()
+    return Scene(f"{head} {CTA}".strip(), None, None)
+
+
 def _write_with_model(product, docs, api_key: str, model: str, product_model: dict) -> Script:
     prompt = _prompt(product, docs, product_model)
     error = None
@@ -140,6 +146,7 @@ def _write_with_model(product, docs, api_key: str, model: str, product_model: di
             script = Script(
                 [Scene(s["text"], None, s.get("graphic") or None) for s in data["scenes"]],
                 data["caption"], data.get("english_terms") or [], [d.url for d in docs])
+            script.scenes[-1:] = [_closing(x) for x in script.scenes[-1:]]
             validate(script, product_model)
             return script
         except (KeyError, IndexError, TypeError, ValueError, ScriptError) as exc:
