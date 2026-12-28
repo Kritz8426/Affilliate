@@ -1,0 +1,51 @@
+name: make-model
+on:
+  workflow_dispatch:
+    inputs:
+      product_id:
+        description: "id สินค้าใน queue/products.yaml"
+        required: true
+      note:
+        description: "บอกว่ารอบก่อนผิดตรงไหน (เว้นว่างได้)"
+        required: false
+permissions:
+  contents: write
+concurrency: make-model
+jobs:
+  model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-core
+      - run: pip install -r requirements.txt
+      - run: npm install
+        working-directory: graphics
+      - name: draft and preview
+        run: |
+          python -m src.make_model "$PRODUCT_ID"
+          python -m src.preview "$PRODUCT_ID"
+        env:
+          PRODUCT_ID: ${{ inputs.product_id }}
+          NOTE: ${{ inputs.note }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview
+          path: out/preview/*.png
+          retention-days: 14
+          if-no-files-found: error
+      - name: save model
+        run: |
+          git config user.name "clip-bot"
+          git config user.email "clip-bot@users.noreply.github.com"
+          git add models/
+          git commit -m "draft product model" || echo "ไม่มีอะไรเปลี่ยน"
+          git pull --rebase
+          git push
