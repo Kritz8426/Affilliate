@@ -1,53 +1,153 @@
-<!doctype html><html><head><meta charset="utf-8"><style>
-html,body{margin:0;width:1080px;height:1920px;background:#0b1220;overflow:hidden;font-family:"Noto Sans Thai",system-ui}
-canvas{display:block}
-.box{position:absolute;left:60px;top:160px;max-width:960px;background:#111a2e;border:4px solid var(--accent,#4de3c7);
-border-radius:20px;padding:24px 32px;color:#fff;font-size:52px;font-weight:700;opacity:0}
+<!doctype html><html lang="th"><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans Thai",system-ui;color:#fff;
+background:linear-gradient(#ffffff08 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/60px 60px,radial-gradient(ellipse 700px 900px at 50% 40%,#22344f,transparent) ,#0a0f18}
+canvas,svg{position:absolute;left:0;top:0}
+.box{position:absolute;left:60px;right:60px;top:150px;text-align:center;font-size:64px;font-weight:700;opacity:0}
 .box.show{opacity:1}
+.tag{position:absolute;font-size:40px;font-weight:700;white-space:nowrap;transform:translateY(-50%);color:#35e0e8}
+.step{position:absolute;left:190px;width:700px;height:130px;line-height:130px;text-align:center;font-size:48px;
+font-weight:700;border:4px solid #35e0e8;border-radius:24px;background:#10202c}
+.down{position:absolute;left:0;width:1080px;text-align:center;font-size:64px;color:#35e0e8}
 </style></head><body>
 <div class="box" id="box"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-let scene, cam, renderer, mesh, arrow, spec;
+const W = 1080, H = 1920, CENTER_Y = 780, FIT_H = 900, D = Math.PI / 180;
+let spec, scene, cam, renderer, root, items = [], tags = [];
+
+function geometry(p) {
+  const s = p.size;
+  if (p.shape === 'box') return new THREE.BoxGeometry(s[0], s[1], s[2]);
+  if (p.shape === 'cylinder') return new THREE.CylinderGeometry(s[0], s[1], s[2], 48);
+  if (p.shape === 'sphere') return new THREE.SphereGeometry(s[0], 40, 28);
+  if (p.shape === 'torus') return new THREE.TorusGeometry(s[0], s[1], 16, 64);
+  if (p.shape === 'lathe') return new THREE.LatheGeometry(s.map(q => new THREE.Vector2(q[0], q[1])), 64);
+  const [r, depth, teeth] = s, outline = new THREE.Shape();   // gear
+  for (let i = 0; i < teeth * 4; i++) {
+    const a = i / (teeth * 4) * Math.PI * 2, k = (i % 4 < 2) ? r : r * 0.85;
+    outline[i ? 'lineTo' : 'moveTo'](Math.cos(a) * k, Math.sin(a) * k);
+  }
+  return new THREE.ExtrudeGeometry(outline, {depth, bevelEnabled: false}).center();
+}
+
+function build(p) {
+  const group = new THREE.Group(), inner = new THREE.Group();
+  const material = new THREE.MeshStandardMaterial({color: p.color, metalness: .25, roughness: .45,
+    transparent: true, opacity: p.opacity});
+  const add = (geo, x = 0, y = 0, z = 0) => {
+    const mesh = new THREE.Mesh(geo, material); mesh.position.set(x, y, z); inner.add(mesh); return mesh;
+  };
+  if (p.shape === 'repeat') {          // แท่งเรียงเป็นตารางบนระนาบ xz
+    const [r, h, cols, rows, gap] = p.size, geo = new THREE.CylinderGeometry(r, r, h, 10);
+    for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++)
+      add(geo, (i - (cols - 1) / 2) * gap, 0, (j - (rows - 1) / 2) * gap);
+  } else if (p.shape === 'ring') {     // แท่งเรียงเป็นวง หันหน้าเข้ากล้อง
+    const [r, h, count, radius] = p.size, geo = new THREE.CylinderGeometry(r, r, h, 20);
+    for (let i = 0; i < count; i++) {
+      const a = i / count * Math.PI * 2;
+      add(geo, Math.cos(a) * radius, Math.sin(a) * radius, 0).rotation.x = Math.PI / 2;
+    }
+  } else add(geometry(p));
+  inner.rotation.set(...p.rotation.map(v => v * D));
+  group.add(inner);
+  group.position.set(...p.position);
+  return {part: p, group, material};
+}
+
+function union(list) {
+  return list.reduce((box, it) => box.union(new THREE.Box3().setFromObject(it.group)), new THREE.Box3());
+}
+
+function el(tag, cls, text, style) {
+  const e = document.createElement(tag);
+  e.className = cls; e.textContent = text; Object.assign(e.style, style);
+  document.body.appendChild(e);
+  return e;
+}
 
 function setup(s) {
   spec = s;
-  document.getElementById('box').textContent = spec.label || '';
-  document.documentElement.style.setProperty('--accent', spec.color || '#4de3c7');
-
-  scene = new THREE.Scene();
-  cam = new THREE.PerspectiveCamera(50, 1080/1920, 0.1, 100);
-  cam.position.set(0, -0.3, 6);
-  renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
-  renderer.setSize(1080, 1920);
-  document.body.appendChild(renderer.domElement);
-
-  const geoms = {
-    gear: new THREE.TorusKnotGeometry(1.1, 0.35, 120, 16),
-    box: new THREE.BoxGeometry(1.8, 1.8, 1.8),
-    ball: new THREE.SphereGeometry(1.3, 32, 32),
-    ring: new THREE.TorusGeometry(1.2, 0.4, 32, 100),
-  };
-  mesh = new THREE.Mesh(geoms[spec.shape] || geoms.gear,
-    new THREE.MeshStandardMaterial({color: spec.color || 0x4de3c7, metalness:.4, roughness:.3}));
-  scene.add(mesh);
-  scene.add(new THREE.AmbientLight(0xffffff, .7));
-  const pt = new THREE.PointLight(0xffffff, 1.3); pt.position.set(3,4,5); scene.add(pt);
-
-  if (spec.arrow) {
-    const dirMap = {right:[1,0,0], left:[-1,0,0], up:[0,1,0], down:[0,-1,0]};
-    const d = new THREE.Vector3(...(dirMap[spec.arrow] || dirMap.right));
-    arrow = new THREE.ArrowHelper(d, new THREE.Vector3(-2.5,-2.5,0), 0, 0xffcc00, 0.5, 0.3);
-    scene.add(arrow);
+  document.getElementById('box').textContent = s.label || '';
+  if (s.view === 'flow') {
+    s.steps.forEach((step, i) => {
+      el('div', 'step', step, {top: 380 + i * 230 + 'px'});
+      if (i) el('div', 'down', '↓', {top: 380 + i * 230 - 95 + 'px'});
+    });
+    return;
   }
+  scene = new THREE.Scene();
+  cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 500);
+  renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
+  renderer.setSize(W, H);
+  document.body.appendChild(renderer.domElement);
+  root = new THREE.Group(); scene.add(root);
+  items = s.model.parts.map(build);
+  items.forEach(it => root.add(it.group));
+  const focused = (s.model.parts.find(p => p.id === s.part) || {}).name;
+  if (s.view === 'focus') items.forEach(it => { if (it.part.name !== focused) it.material.opacity = s.dim === undefined ? .15 : s.dim; });
+  if (s.view === 'explode')
+    items.forEach(it => it.group.position.add(new THREE.Vector3(...it.part.explode)));
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x556688, 1.1));
+  const key = new THREE.DirectionalLight(0xffffff, 1.0); key.position.set(3, 4, 6); scene.add(key);
+  const rim = new THREE.DirectionalLight(0x66ccff, .9); rim.position.set(-5, 2, -3); scene.add(rim);
+
+  // จัดกล้องให้โมเดลพอดีกรอบ ไม่ว่าโมเดลจะใหญ่หรือเล็ก
+  const bounds = new THREE.Box3().setFromObject(root), size = bounds.getSize(new THREE.Vector3());
+  root.position.sub(bounds.getCenter(new THREE.Vector3()));
+  const labelled = s.view === 'explode' || s.view === 'focus';
+  const fitW = labelled ? 440 : 800, tan = Math.tan(cam.fov / 2 * D);
+  let span = Math.max(size.x, size.z), tall = size.y;
+  const target = new THREE.Vector3();
+  if (s.view === 'focus') {            // ซูมเข้าชิ้นที่พูดถึง แต่ยังเห็นรอบข้าง
+    const box = union(items.filter(it => it.part.name === focused));
+    const part = box.getSize(new THREE.Vector3());
+    box.getCenter(target);
+    tall = Math.min(size.y, Math.max(part.y * 1.6, size.y * .25));
+    span = Math.max(part.x, part.z);
+  }
+  const dist = Math.max(tall * H / FIT_H, span * W / fitW / cam.aspect) / (2 * tan) + span / 2;
+  cam.position.set(target.x, target.y, dist);
+  cam.setViewOffset(W, H, labelled ? W / 2 - 340 : 0, H / 2 - CENTER_Y, W, H);
+
+  if (!labelled) return;
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('width', W); svg.setAttribute('height', H);
+  document.body.appendChild(svg);
+  const names = s.view === 'explode' ? [...new Set(items.map(it => it.part.name))] : [focused];
+  tags = names.map(name => {   // ชื่อซ้ำ = ป้ายเดียว
+    const line = document.createElementNS(svg.namespaceURI, 'path');
+    line.setAttribute('stroke', '#35e0e8'); line.setAttribute('stroke-width', 3); line.setAttribute('fill', 'none');
+    svg.appendChild(line);
+    return {parts: items.filter(it => it.part.name === name), line, div: el('div', 'tag', name, {left: '660px'})};
+  });
 }
 
-// t = วินาทีนับจากต้นฉาก เรียกจาก Puppeteer ทีละเฟรม ไม่ใช้เวลาจริงของเครื่อง
-// กันภาพกระตุกเวลาเรนเดอร์ช้าเร็วไม่เท่ากันในแต่ละเครื่อง
+function placeTags() {
+  scene.updateMatrixWorld();
+  cam.updateMatrixWorld();
+  const points = tags.map(tag => {
+    const c = union(tag.parts).getCenter(new THREE.Vector3()).project(cam);
+    return {tag, x: (c.x + 1) / 2 * W, y: (1 - c.y) / 2 * H};
+  }).sort((a, b) => a.y - b.y);
+  let last = 0;
+  points.forEach(({tag, x, y}) => {
+    const ty = last = Math.max(y, last + 70);   // ป้ายห่างกันพอ ไม่ทับ
+    tag.div.style.top = ty + 'px';
+    tag.line.setAttribute('d', `M${x} ${y} L610 ${ty} L645 ${ty}`);
+  });
+}
+
+// t = วินาทีนับจากต้นฉาก เรียกจาก Puppeteer ทีละเฟรม
 function tick(t) {
-  document.getElementById('box').classList.toggle('show', t > 0.3);
-  mesh.rotation.x = t * 0.6; mesh.rotation.y = t;
-  if (arrow) arrow.setLength(Math.min(2.6, t * 1.8), 0.5, 0.3);
+  document.getElementById('box').classList.toggle('show', spec.angle !== undefined || t > 0.3);
+  if (spec.view === 'flow') return;
+  root.rotation.y = D * (spec.angle !== undefined ? spec.angle : 30 * Math.sin(t * 0.8));
+  for (const {part, group} of items) {
+    const m = part.motion;
+    if (m) group.rotation[m.axis] = m.type === 'spin' ? t * 4 : Math.sin(t * 12) * 0.25;
+  }
+  if (tags.length) placeTags();
   renderer.render(scene, cam);
 }
 window.__setup = setup;
