@@ -19,7 +19,7 @@ await page.evaluate((s) => window.__setup(s), spec);
 const totalFrames = Math.round(duration * fps);
 for (let i = 0; i < totalFrames; i++) {
   await page.evaluate((t) => window.__tick(t), i / fps);
-  await page.screenshot({ path: path.join(outDir, `${String(i).padStart(5, "0")}.png`) });
+  await page.screenshot({ path: path.join(outDir, `${String(i).padStart(5, "0")}.png`), optimizeForSpeed: true });
 }
 await browser.close();
 console.log(`เรนเดอร์ ${totalFrames} เฟรมเสร็จที่ ${outDir}`);

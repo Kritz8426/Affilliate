@@ -8,6 +8,7 @@ import yaml
 
 from src.graphics import render_scene
 from src.images import draw
+from src.models import is_approved, load_model
 from src.products import load_queue, mark_used, next_product  # noqa: F401 (ให้ error ข้อความเดิมตอนคิวว่าง)
 from src.render import render
 from src.script import write_script
@@ -37,7 +38,13 @@ def run(root: Path) -> Path:
     # ตรวจสอบคิวและรูปภาพ แล้วเลือกตัวที่ตรงกระแสที่สุด
     items = load_queue(queue)
     config = yaml.safe_load((root / "config.yaml").read_text(encoding="utf-8"))
-    product = rank(items, fetch_trends(config.get("trends_url", "")))
+    # ใช้เฉพาะสินค้าที่เจ้าของอนุมัติโมเดลแล้ว
+    models_3d = {p.id: load_model(root, p.id) for p in items if not p.used}
+    ready = [p for p in items if not p.used and is_approved(models_3d[p.id])]
+    if models_3d and not ready:
+        raise RuntimeError(f"ไม่มีสินค้าที่อนุมัติโมเดลแล้ว (รออนุมัติ: {', '.join(models_3d)})")
+    product = rank(ready or items, fetch_trends(config.get("trends_url", "")))
+    product_model = models_3d[product.id]
 
     # ตรวจสอบ Secrets
     missing = [
@@ -78,6 +85,7 @@ def run(root: Path) -> Path:
         docs,
         key,
         models,
+        product_model,
     )
 
     print("3/4 ทำเสียง (คำขอเดียวทั้งคลิป กันโควตา TTS หมด)")
@@ -105,8 +113,8 @@ def run(root: Path) -> Path:
 
     for i, scene in enumerate(script.scenes):
         if scene.graphic is not None:
-            # กราฟิกเคลื่อนไหว (ลูกศร/กล่องคำ/รูปทรง 3 มิติ) เรนเดอร์ด้วย Node+Three.js
-            images.append(render_scene(scene.graphic, seconds[i], work / f"{i}-frames", GRAPHICS_DIR))
+            # กราฟิกเคลื่อนไหว (โมเดลสินค้า 3 มิติ / แผนภาพ) เรนเดอร์ด้วย Node+Three.js
+            images.append(render_scene({"model": product_model, **scene.graphic}, seconds[i], work / f"{i}-frames", GRAPHICS_DIR))
         elif scene.image_prompt is None:
             # วนใช้รูปสินค้าตามลำดับ (ฉากสุดท้าย = รูปจริงเสมอ)
             images.append(product_images[i % len(product_images)])

@@ -1,22 +1,27 @@
 import pytest
 
 from src.graphics import GraphicsError, validate_spec
+from tests.test_models import MODEL, bad
 
 
-def test_accepts_valid_spec():
-    validate_spec({"shape": "gear", "label": "แรงขับ > แรงต้าน", "arrow": "right"})
+@pytest.mark.parametrize("graphic", [
+    {"view": "whole"}, {"view": "focus", "part": "body", "label": "ด้าม"},
+    {"view": "flow", "steps": ["กดปุ่ม", "แปรงหมุน"], "part": None},
+])
+def test_accepts(graphic):
+    validate_spec(graphic, MODEL)
 
 
-def test_rejects_bad_shape():
+def test_explode_needs_offset():
+    validate_spec({"view": "explode"}, bad(explode=[0, 1, 0]))
+
+
+@pytest.mark.parametrize("graphic", [
+    {"view": "focus", "part": "motor"}, {"view": "focus"}, {"view": "explode"}, {"view": "spin"},
+    {"view": "flow", "steps": ["เดียว"]}, {"view": "flow", "steps": ["ก", "ก" * 21]},
+    {"view": "flow", "steps": "กข"}, {"view": "whole", "label": "ก" * 41},
+    {"view": "whole", "label": 5}, {"view": "whole", "model": {}}, [],
+])
+def test_rejects(graphic):
     with pytest.raises(GraphicsError):
-        validate_spec({"shape": "airplane", "label": "x", "arrow": None})
-
-
-def test_rejects_bad_arrow():
-    with pytest.raises(GraphicsError):
-        validate_spec({"shape": "box", "label": "x", "arrow": "sideways"})
-
-
-def test_rejects_long_label():
-    with pytest.raises(GraphicsError):
-        validate_spec({"shape": "box", "label": "ก" * 41, "arrow": None})
+        validate_spec(graphic, MODEL)

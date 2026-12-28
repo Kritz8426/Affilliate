@@ -4,6 +4,8 @@ import tempfile
 import wave
 from pathlib import Path
 
+from src.graphics import FPS
+
 MIN_SECONDS, MAX_SECONDS = 30, 60
 FONT = "Noto Sans Thai"
 
@@ -88,7 +90,7 @@ def render(images: list[Path], audio: list[Path], texts: list[str], out: Path) -
             (Path(tmp) / f"{i}.ass").write_text(_subtitles(text, length), encoding="utf-8")
             if image.is_dir():  # ฉากกราฟิก: โฟลเดอร์เฟรม PNG ที่ Three.js เรนเดอร์มาแล้ว (1080x1920 อยู่แล้ว)
                 graph = f"[0:v]setsar=1,ass={i}.ass,format=yuv420p[v]"
-                in_args = ["-framerate", "30", "-i", str((image / "%05d.png").resolve())]
+                in_args = ["-framerate", str(FPS), "-i", str((image / "%05d.png").resolve())]
             else:  # ฉากรูปนิ่ง: วางกลางจอ ไม่ครอป ไม่ยืด พื้นหลังเป็นภาพเดียวกันแบบเบลอ
                 graph = (
                     "[0:v]split[a][b];"
@@ -99,7 +101,7 @@ def render(images: list[Path], audio: list[Path], texts: list[str], out: Path) -
                 )
                 in_args = ["-loop", "1", "-framerate", "30", "-i", str(image.resolve())]
             _ffmpeg([*in_args, "-i", str(sound.resolve()), "-filter_complex", graph,
-                     "-map", "[v]", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast",
+                     "-map", "[v]", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast", "-r", "30",
                      "-c:a", "aac", "-ar", "48000", "-t", f"{length:.3f}", f"{i}.mp4"], tmp)
             parts.append(f"file '{i}.mp4'\n")
         (Path(tmp) / "list.txt").write_text("".join(parts))
