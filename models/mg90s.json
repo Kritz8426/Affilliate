@@ -1,0 +1,333 @@
+{
+ "product_id": "mg90s",
+ "approved": false,
+ "parts": [
+  {
+   "id": "servo_body",
+   "name": "ตัวมอเตอร์เซอร์โว",
+   "shape": "box",
+   "size": [
+    2.2,
+    3.0,
+    1.2
+   ],
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#333333",
+   "opacity": 0.85,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
+   "motion": null
+  },
+  {
+   "id": "servo_label",
+   "name": "ป้ายชื่อเซอร์โว",
+   "shape": "box",
+   "size": [
+    2.0,
+    1.4,
+    0.05
+   ],
+   "position": [
+    0,
+    -0.2,
+    0.62
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#ffffff",
+   "opacity": 1.0,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
+   "motion": null
+  },
+  {
+   "id": "mounting_tab_left",
+   "name": "ปีกยึดซ้าย",
+   "shape": "box",
+   "size": [
+    0.8,
+    0.4,
+    0.1
+   ],
+   "position": [
+    -1.5,
+    1.1,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#333333",
+   "opacity": 0.85,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
+   "motion": null
+  },
+  {
+   "id": "mounting_tab_right",
+   "name": "ปีกยึดขวา",
+   "shape": "box",
+   "size": [
+    0.8,
+    0.4,
+    0.1
+   ],
+   "position": [
+    1.5,
+    1.1,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#333333",
+   "opacity": 0.85,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
+   "motion": null
+  },
+  {
+   "id": "top_gear_housing",
+   "name": "ครอบเกียร์ด้านบน",
+   "shape": "box",
+   "size": [
+    1.6,
+    0.6,
+    1.2
+   ],
+   "position": [
+    0,
+    1.8,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#222222",
+   "opacity": 0.9,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
+   "motion": null
+  },
+  {
+   "id": "output_shaft",
+   "name": "แกนหมุน",
+   "shape": "cylinder",
+   "size": [
+    0.25,
+    0.25,
+    0.5
+   ],
+   "position": [
+    -0.4,
+    2.2,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#cccccc",
+   "opacity": 1.0,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
+   "motion": {
+    "type": "spin",
+    "axis": "y"
+   }
+  },
+  {
+   "id": "servo_horn_main",
+   "name": "แขนเซอร์โวหลัก",
+   "shape": "box",
+   "size": [
+    2.6,
+    0.2,
+    0.5
+   ],
+   "position": [
+    -0.4,
+    2.5,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#111111",
+   "opacity": 1.0,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
+   "motion": {
+    "type": "spin",
+    "axis": "y"
+   }
+  },
+  {
+   "id": "servo_horn_cross",
+   "name": "แขนเซอร์โวขวาง",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.2,
+    1.5
+   ],
+   "position": [
+    -0.4,
+    2.5,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#111111",
+   "opacity": 1.0,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
+   "motion": {
+    "type": "spin",
+    "axis": "y"
+   }
+  },
+  {
+   "id": "wire_base",
+   "name": "จุดออกสายไฟ",
+   "shape": "box",
+   "size": [
+    0.6,
+    0.3,
+    0.4
+   ],
+   "position": [
+    1.1,
+    -0.8,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#ffaa00",
+   "opacity": 1.0,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
+   "motion": null
+  },
+  {
+   "id": "wire_loop",
+   "name": "สายไฟม้วน",
+   "shape": "torus",
+   "size": [
+    1.2,
+    0.15
+   ],
+   "position": [
+    2.5,
+    0.2,
+    0
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "color": "#ff9900",
+   "opacity": 1.0,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
+   "motion": null
+  },
+  {
+   "id": "wire_connector",
+   "name": "หัวต่อสายไฟ",
+   "shape": "box",
+   "size": [
+    0.4,
+    0.6,
+    0.8
+   ],
+   "position": [
+    3.8,
+    -0.3,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#111111",
+   "opacity": 1.0,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
+   "motion": null
+  }
+ ]
+}
