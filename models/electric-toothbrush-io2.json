@@ -1,6 +1,6 @@
 {
  "product_id": "electric-toothbrush-io2",
- "approved": false,
+ "approved": true,
  "parts": [
   {
    "id": "handle",
