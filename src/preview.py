@@ -19,7 +19,7 @@ def preview(root: Path, product_id: str) -> Path:
     # ซูมชิ้นบนสุด ให้เห็นรายละเอียดเล็ก
     top = max(model["parts"], key=lambda p: (p["position"][1], p["position"][2]))
     views.append({"view": "focus", "part": top["id"], "angle": 0, "dim": 1})
-    if any(any(p["explode"]) for p in model["parts"]):
+    if any(any(p["explode"] or ()) for p in model["parts"]):
         views.append({"view": "explode", "angle": 25})
     shots = []
     for i, view in enumerate(views):

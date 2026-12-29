@@ -14,7 +14,7 @@ class GraphicsError(Exception):
 
 
 def views_for(model: dict) -> list[str]:
-    explode = ["explode"] if any(any(p["explode"]) for p in model["parts"]) else []
+    explode = ["explode"] if any(any(p["explode"] or ()) for p in model["parts"]) else []
     return ["whole", "focus", *explode, "flow"]
 
 

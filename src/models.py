@@ -26,6 +26,10 @@ def _check_size(shape, size):
     if shape == "lathe":
         return (isinstance(size, list) and 2 <= len(size) <= 30
                 and all(_numbers(p, 2) and p[0] >= 0 for p in size) and any(p[0] > 0 for p in size))
+    if shape == "tube":  # [รัศมี, [[x,y,z], ...]]
+        return (isinstance(size, list) and len(size) == 2 and _numbers(size[:1], 1) and size[0] > 0
+                and isinstance(size[1], list) and 2 <= len(size[1]) <= 60
+                and all(_numbers(p, 3) for p in size[1]))
     if not (shape in SIZE_LENGTH and _numbers(size, SIZE_LENGTH[shape]) and all(n > 0 for n in size)):
         return False
     if shape == "gear":
@@ -40,6 +44,8 @@ def _check_size(shape, size):
 def validate_model(model: dict) -> None:
     parts = model.get("parts") if isinstance(model, dict) else None
     _need(isinstance(parts, list) and 1 <= len(parts) <= MAX_PARTS, f"ต้องมีชิ้นส่วน 1-{MAX_PARTS} ชิ้น")
+    tilt = model.get("tilt", 0)
+    _need(type(tilt) in (int, float) and -30 <= tilt <= 30, "tilt ต้อง -30 ถึง 30")
     seen = set()
     for part in parts:
         _need(isinstance(part, dict), "ชิ้นส่วนต้องเป็น object")
@@ -54,6 +60,8 @@ def validate_model(model: dict) -> None:
         for key in ("position", "rotation", "explode"):
             limit = 360 if key == "rotation" else MAX_ABS
             value = part.get(key)
+            if key == "explode" and value is None and key in part:
+                continue  # ซ่อนตอนแยกชิ้น
             _need(isinstance(value, list) and len(value) == 3 and all(
                 type(n) in (int, float) and math.isfinite(n) and abs(n) <= limit for n in value),
                 f"{pid}: {key} ผิด")
