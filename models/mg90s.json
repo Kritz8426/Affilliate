@@ -1,19 +1,20 @@
 {
  "product_id": "mg90s",
  "approved": false,
+ "tilt": 18,
  "parts": [
   {
-   "id": "servo_body",
-   "name": "ตัวมอเตอร์เซอร์โว",
+   "id": "top_lid",
+   "name": "ฝาบน",
    "shape": "box",
    "size": [
-    2.2,
-    3.0,
-    1.2
+    5,
+    0.55,
+    2.4
    ],
    "position": [
     0,
-    0,
+    1.98,
     0
    ],
    "rotation": [
@@ -21,57 +22,28 @@
     0,
     0
    ],
-   "color": "#333333",
-   "opacity": 0.85,
+   "color": "#9a937f",
+   "opacity": 0.38,
    "explode": [
-    0,
-    0,
-    0
+    0.0,
+    0.56,
+    0.0
    ],
-   "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
+   "source": "sg-11134201-821g0-mhbqeh6va0i099.webp",
    "motion": null
   },
   {
-   "id": "servo_label",
-   "name": "ป้ายชื่อเซอร์โว",
+   "id": "case",
+   "name": "ตัวเรือน",
    "shape": "box",
    "size": [
-    2.0,
-    1.4,
-    0.05
+    5,
+    3.9,
+    2.4
    ],
    "position": [
     0,
-    -0.2,
-    0.62
-   ],
-   "rotation": [
-    0,
-    0,
-    0
-   ],
-   "color": "#ffffff",
-   "opacity": 1.0,
-   "explode": [
-    0,
-    0,
-    0
-   ],
-   "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
-   "motion": null
-  },
-  {
-   "id": "mounting_tab_left",
-   "name": "ปีกยึดซ้าย",
-   "shape": "box",
-   "size": [
-    0.8,
-    0.4,
-    0.1
-   ],
-   "position": [
-    -1.5,
-    1.1,
+    -0.25,
     0
    ],
    "rotation": [
@@ -79,57 +51,28 @@
     0,
     0
    ],
-   "color": "#333333",
-   "opacity": 0.85,
+   "color": "#9a937f",
+   "opacity": 0.22,
    "explode": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
-   "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
+   "source": "sg-11134201-821g0-mhbqeh6va0i099.webp",
    "motion": null
   },
   {
-   "id": "mounting_tab_right",
-   "name": "ปีกยึดขวา",
+   "id": "bottom_lid",
+   "name": "ฝาล่าง",
    "shape": "box",
    "size": [
-    0.8,
-    0.4,
-    0.1
-   ],
-   "position": [
-    1.5,
-    1.1,
-    0
-   ],
-   "rotation": [
-    0,
-    0,
-    0
-   ],
-   "color": "#333333",
-   "opacity": 0.85,
-   "explode": [
-    0,
-    0,
-    0
-   ],
-   "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
-   "motion": null
-  },
-  {
-   "id": "top_gear_housing",
-   "name": "ครอบเกียร์ด้านบน",
-   "shape": "box",
-   "size": [
-    1.6,
+    5,
     0.6,
-    1.2
+    2.4
    ],
    "position": [
     0,
-    1.8,
+    -2.5,
     0
    ],
    "rotation": [
@@ -137,28 +80,405 @@
     0,
     0
    ],
-   "color": "#222222",
-   "opacity": 0.9,
+   "color": "#9a937f",
+   "opacity": 0.4,
    "explode": [
+    0.0,
+    -3.35,
+    0.0
+   ],
+   "source": "sg-11134201-821g0-mhbqeh6va0i099.webp",
+   "motion": null
+  },
+  {
+   "id": "flange_l",
+   "name": "ปีกยึด",
+   "shape": "box",
+   "size": [
+    1.1,
+    0.45,
+    2.2
+   ],
+   "position": [
+    -3.05,
+    1.07,
+    0
+   ],
+   "rotation": [
     0,
     0,
     0
    ],
-   "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
+   "color": "#5d594e",
+   "opacity": 0.85,
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "source": "sg-11134201-821g0-mhbqeh6va0i099.webp",
    "motion": null
   },
   {
-   "id": "output_shaft",
+   "id": "flange_hole_l",
+   "name": "ปีกยึด",
+   "shape": "cylinder",
+   "size": [
+    0.26,
+    0.26,
+    0.47
+   ],
+   "position": [
+    -3.25,
+    1.07,
+    0.45
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#05070b",
+   "opacity": 1,
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "source": "sg-11134201-821g0-mhbqeh6va0i099.webp",
+   "motion": null
+  },
+  {
+   "id": "flange_r",
+   "name": "ปีกยึด",
+   "shape": "box",
+   "size": [
+    1.1,
+    0.45,
+    2.2
+   ],
+   "position": [
+    3.05,
+    1.07,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#5d594e",
+   "opacity": 0.85,
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "source": "sg-11134201-821g0-mhbqeh6va0i099.webp",
+   "motion": null
+  },
+  {
+   "id": "flange_hole_r",
+   "name": "ปีกยึด",
+   "shape": "cylinder",
+   "size": [
+    0.26,
+    0.26,
+    0.47
+   ],
+   "position": [
+    3.25,
+    1.07,
+    0.45
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#05070b",
+   "opacity": 1,
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "source": "sg-11134201-821g0-mhbqeh6va0i099.webp",
+   "motion": null
+  },
+  {
+   "id": "tower",
+   "name": "ฝาบน",
+   "shape": "cylinder",
+   "size": [
+    1.45,
+    1.45,
+    1.3
+   ],
+   "position": [
+    0.8,
+    2.9,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#9a937f",
+   "opacity": 0.3,
+   "explode": [
+    0.0,
+    0.99,
+    0.0
+   ],
+   "source": "sg-11134201-821g0-mhbqeh6va0i099.webp",
+   "motion": null
+  },
+  {
+   "id": "tower_cap",
+   "name": "ฝาบน",
+   "shape": "cylinder",
+   "size": [
+    1.5,
+    1.5,
+    0.18
+   ],
+   "position": [
+    0.8,
+    3.55,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#3b382f",
+   "opacity": 0.85,
+   "explode": [
+    0.0,
+    0.99,
+    0.0
+   ],
+   "source": "sg-11134201-821g0-mhbqeh6va0i099.webp",
+   "motion": null
+  },
+  {
+   "id": "gear_out",
+   "name": "ชุดเฟืองโลหะ",
+   "shape": "gear",
+   "size": [
+    1.18,
+    0.45,
+    44
+   ],
+   "position": [
+    0.8,
+    2.75,
+    0
+   ],
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#9098a4",
+   "opacity": 1,
+   "explode": [
+    0.0,
+    0.99,
+    0.0
+   ],
+   "source": "sg-11134201-821g0-mhbqeh6va0i099.webp",
+   "motion": null
+  },
+  {
+   "id": "gear_out_pin",
+   "name": "ชุดเฟืองโลหะ",
+   "shape": "cylinder",
+   "size": [
+    0.14,
+    0.14,
+    0.8
+   ],
+   "position": [
+    0.8,
+    2.75,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#7d828a",
+   "opacity": 1,
+   "explode": [
+    0.0,
+    0.99,
+    0.0
+   ],
+   "source": "sg-11134201-821g0-mhbqeh6va0i099.webp",
+   "motion": null
+  },
+  {
+   "id": "gear_mid",
+   "name": "ชุดเฟืองโลหะ",
+   "shape": "gear",
+   "size": [
+    1.05,
+    0.28,
+    40
+   ],
+   "position": [
+    -0.75,
+    1.95,
+    0
+   ],
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#9098a4",
+   "opacity": 1,
+   "explode": [
+    0.0,
+    0.19,
+    0.0
+   ],
+   "source": "sg-11134201-821g0-mhbqeh6va0i099.webp",
+   "motion": null
+  },
+  {
+   "id": "gear_mid_pin",
+   "name": "ชุดเฟืองโลหะ",
+   "shape": "cylinder",
+   "size": [
+    0.14,
+    0.14,
+    0.63
+   ],
+   "position": [
+    -0.75,
+    1.95,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#7d828a",
+   "opacity": 1,
+   "explode": [
+    0.0,
+    0.19,
+    0.0
+   ],
+   "source": "sg-11134201-821g0-mhbqeh6va0i099.webp",
+   "motion": null
+  },
+  {
+   "id": "gear_low",
+   "name": "ชุดเฟืองโลหะ",
+   "shape": "gear",
+   "size": [
+    0.62,
+    0.5,
+    20
+   ],
+   "position": [
+    0.35,
+    1.55,
+    0.25
+   ],
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#9098a4",
+   "opacity": 1,
+   "explode": [
+    0.0,
+    0.19,
+    0.0
+   ],
+   "source": "sg-11134201-821g0-mhbqeh6va0i099.webp",
+   "motion": null
+  },
+  {
+   "id": "gear_low_pin",
+   "name": "ชุดเฟืองโลหะ",
+   "shape": "cylinder",
+   "size": [
+    0.14,
+    0.14,
+    0.85
+   ],
+   "position": [
+    0.35,
+    1.55,
+    0.25
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#7d828a",
+   "opacity": 1,
+   "explode": [
+    0.0,
+    0.19,
+    0.0
+   ],
+   "source": "sg-11134201-821g0-mhbqeh6va0i099.webp",
+   "motion": null
+  },
+  {
+   "id": "spline",
+   "name": "แกนหมุน",
+   "shape": "gear",
+   "size": [
+    0.52,
+    0.85,
+    20
+   ],
+   "position": [
+    1.13,
+    4.0,
+    0
+   ],
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#aab1bc",
+   "opacity": 1,
+   "explode": [
+    0.0,
+    1.61,
+    0.0
+   ],
+   "source": "sg-11134201-821g0-mhbqeh6va0i099.webp",
+   "motion": null
+  },
+  {
+   "id": "spline_screw",
    "name": "แกนหมุน",
    "shape": "cylinder",
    "size": [
-    0.25,
-    0.25,
-    0.5
+    0.17,
+    0.17,
+    0.9
    ],
    "position": [
-    -0.4,
-    2.2,
+    1.13,
+    4.02,
     0
    ],
    "rotation": [
@@ -166,166 +486,1398 @@
     0,
     0
    ],
-   "color": "#cccccc",
-   "opacity": 1.0,
+   "color": "#30343b",
+   "opacity": 1,
    "explode": [
+    0.0,
+    1.61,
+    0.0
+   ],
+   "source": "sg-11134201-821g0-mhbqeh6va0i099.webp",
+   "motion": null
+  },
+  {
+   "id": "horn_hub",
+   "name": "แขนเซอร์โว",
+   "shape": "cylinder",
+   "size": [
+    0.7,
+    0.7,
+    0.6
+   ],
+   "position": [
+    1.13,
+    4.65,
+    0
+   ],
+   "rotation": [
     0,
     0,
     0
    ],
-   "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
-   "motion": {
-    "type": "spin",
-    "axis": "y"
-   }
-  },
-  {
-   "id": "servo_horn_main",
-   "name": "แขนเซอร์โวหลัก",
-   "shape": "box",
-   "size": [
+   "color": "#636e82",
+   "opacity": 1,
+   "explode": [
+    0.0,
     2.6,
-    0.2,
-    0.5
-   ],
-   "position": [
-    -0.4,
-    2.5,
-    0
-   ],
-   "rotation": [
-    0,
-    0,
-    0
-   ],
-   "color": "#111111",
-   "opacity": 1.0,
-   "explode": [
-    0,
-    0,
-    0
-   ],
-   "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
-   "motion": {
-    "type": "spin",
-    "axis": "y"
-   }
-  },
-  {
-   "id": "servo_horn_cross",
-   "name": "แขนเซอร์โวขวาง",
-   "shape": "box",
-   "size": [
-    0.5,
-    0.2,
-    1.5
-   ],
-   "position": [
-    -0.4,
-    2.5,
-    0
-   ],
-   "rotation": [
-    0,
-    0,
-    0
-   ],
-   "color": "#111111",
-   "opacity": 1.0,
-   "explode": [
-    0,
-    0,
-    0
-   ],
-   "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
-   "motion": {
-    "type": "spin",
-    "axis": "y"
-   }
-  },
-  {
-   "id": "wire_base",
-   "name": "จุดออกสายไฟ",
-   "shape": "box",
-   "size": [
-    0.6,
-    0.3,
-    0.4
-   ],
-   "position": [
-    1.1,
-    -0.8,
-    0
-   ],
-   "rotation": [
-    0,
-    0,
-    0
-   ],
-   "color": "#ffaa00",
-   "opacity": 1.0,
-   "explode": [
-    0,
-    0,
-    0
+    0.0
    ],
    "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
    "motion": null
   },
   {
-   "id": "wire_loop",
-   "name": "สายไฟม้วน",
-   "shape": "torus",
+   "id": "horn_screw",
+   "name": "แขนเซอร์โว",
+   "shape": "cylinder",
    "size": [
-    1.2,
-    0.15
+    0.22,
+    0.22,
+    0.64
    ],
    "position": [
-    2.5,
+    1.13,
+    4.65,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#8a919c",
+   "opacity": 1,
+   "explode": [
+    0.0,
+    2.6,
+    0.0
+   ],
+   "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
+   "motion": null
+  },
+  {
+   "id": "arm0",
+   "name": "แขนเซอร์โว",
+   "shape": "box",
+   "size": [
+    6.6,
+    0.3,
+    0.62
+   ],
+   "position": [
+    1.13,
+    4.65,
+    0
+   ],
+   "rotation": [
+    0,
+    28,
+    0
+   ],
+   "color": "#566072",
+   "opacity": 1,
+   "explode": [
+    0.0,
+    2.6,
+    0.0
+   ],
+   "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
+   "motion": null
+  },
+  {
+   "id": "arm0_enda",
+   "name": "แขนเซอร์โว",
+   "shape": "cylinder",
+   "size": [
+    0.31,
+    0.31,
+    0.3
+   ],
+   "position": [
+    4.044,
+    4.65,
+    -1.549
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#566072",
+   "opacity": 1,
+   "explode": [
+    0.0,
+    2.6,
+    0.0
+   ],
+   "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
+   "motion": null
+  },
+  {
+   "id": "arm0_holesa",
+   "name": "แขนเซอร์โว",
+   "shape": "repeat",
+   "size": [
+    0.1,
+    0.34,
+    6,
+    1,
+    0.38
+   ],
+   "position": [
+    2.719,
+    4.65,
+    -0.845
+   ],
+   "rotation": [
+    0,
+    28,
+    0
+   ],
+   "color": "#05070b",
+   "opacity": 1,
+   "explode": [
+    0.0,
+    2.6,
+    0.0
+   ],
+   "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
+   "motion": null
+  },
+  {
+   "id": "arm0_endb",
+   "name": "แขนเซอร์โว",
+   "shape": "cylinder",
+   "size": [
+    0.31,
+    0.31,
+    0.3
+   ],
+   "position": [
+    -1.784,
+    4.65,
+    1.549
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#566072",
+   "opacity": 1,
+   "explode": [
+    0.0,
+    2.6,
+    0.0
+   ],
+   "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
+   "motion": null
+  },
+  {
+   "id": "arm0_holesb",
+   "name": "แขนเซอร์โว",
+   "shape": "repeat",
+   "size": [
+    0.1,
+    0.34,
+    6,
+    1,
+    0.38
+   ],
+   "position": [
+    -0.459,
+    4.65,
+    0.845
+   ],
+   "rotation": [
+    0,
+    28,
+    0
+   ],
+   "color": "#05070b",
+   "opacity": 1,
+   "explode": [
+    0.0,
+    2.6,
+    0.0
+   ],
+   "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
+   "motion": null
+  },
+  {
+   "id": "arm1",
+   "name": "แขนเซอร์โว",
+   "shape": "box",
+   "size": [
+    4.0,
+    0.3,
+    0.62
+   ],
+   "position": [
+    1.13,
+    4.65,
+    0
+   ],
+   "rotation": [
+    0,
+    -58,
+    0
+   ],
+   "color": "#566072",
+   "opacity": 1,
+   "explode": [
+    0.0,
+    2.6,
+    0.0
+   ],
+   "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
+   "motion": null
+  },
+  {
+   "id": "arm1_enda",
+   "name": "แขนเซอร์โว",
+   "shape": "cylinder",
+   "size": [
+    0.31,
+    0.31,
+    0.3
+   ],
+   "position": [
+    2.19,
+    4.65,
+    1.696
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#566072",
+   "opacity": 1,
+   "explode": [
+    0.0,
+    2.6,
+    0.0
+   ],
+   "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
+   "motion": null
+  },
+  {
+   "id": "arm1_holesa",
+   "name": "แขนเซอร์โว",
+   "shape": "repeat",
+   "size": [
+    0.1,
+    0.34,
+    3,
+    1,
+    0.38
+   ],
+   "position": [
+    1.782,
+    4.65,
+    1.043
+   ],
+   "rotation": [
+    0,
+    -58,
+    0
+   ],
+   "color": "#05070b",
+   "opacity": 1,
+   "explode": [
+    0.0,
+    2.6,
+    0.0
+   ],
+   "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
+   "motion": null
+  },
+  {
+   "id": "arm1_endb",
+   "name": "แขนเซอร์โว",
+   "shape": "cylinder",
+   "size": [
+    0.31,
+    0.31,
+    0.3
+   ],
+   "position": [
+    0.07,
+    4.65,
+    -1.696
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#566072",
+   "opacity": 1,
+   "explode": [
+    0.0,
+    2.6,
+    0.0
+   ],
+   "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
+   "motion": null
+  },
+  {
+   "id": "arm1_holesb",
+   "name": "แขนเซอร์โว",
+   "shape": "repeat",
+   "size": [
+    0.1,
+    0.34,
+    3,
+    1,
+    0.38
+   ],
+   "position": [
+    0.478,
+    4.65,
+    -1.043
+   ],
+   "rotation": [
+    0,
+    -58,
+    0
+   ],
+   "color": "#05070b",
+   "opacity": 1,
+   "explode": [
+    0.0,
+    2.6,
+    0.0
+   ],
+   "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
+   "motion": null
+  },
+  {
+   "id": "sticker",
+   "name": "ป้ายรุ่น",
+   "shape": "box",
+   "size": [
+    4.56,
+    2.3,
+    0.04
+   ],
+   "position": [
+    0,
+    -0.45,
+    1.23
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#14161a",
+   "opacity": 1,
+   "explode": [
+    0.0,
+    0.0,
+    1.61
+   ],
+   "source": "sg-11134201-821g0-mhbqeh6va0i099.webp",
+   "motion": null
+  },
+  {
+   "id": "stripe",
+   "name": "ป้ายรุ่น",
+   "shape": "box",
+   "size": [
+    4.2,
+    0.85,
+    0.03
+   ],
+   "position": [
+    0,
+    -0.45,
+    1.27
+   ],
+   "rotation": [
+    0,
+    0,
+    21
+   ],
+   "color": "#9aa0a9",
+   "opacity": 1,
+   "explode": [
+    0.0,
+    0.0,
+    1.61
+   ],
+   "source": "sg-11134201-821g0-mhbqeh6va0i099.webp",
+   "motion": null
+  },
+  {
+   "id": "motor",
+   "name": "มอเตอร์ DC",
+   "shape": "cylinder",
+   "size": [
+    0.85,
+    0.85,
+    2.3
+   ],
+   "position": [
+    -1.3,
+    -0.55,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#8d949e",
+   "opacity": 1,
+   "explode": [
+    0.0,
+    -1.98,
+    0.0
+   ],
+   "source": "https://www.jameco.com/Jameco/workshop/Howitworks/how-servo-motors-work.html",
+   "motion": null
+  },
+  {
+   "id": "motor_cap",
+   "name": "มอเตอร์ DC",
+   "shape": "cylinder",
+   "size": [
+    0.55,
+    0.55,
+    0.3
+   ],
+   "position": [
+    -1.3,
+    0.75,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#b98d3e",
+   "opacity": 1,
+   "explode": [
+    0.0,
+    -1.98,
+    0.0
+   ],
+   "source": "https://www.jameco.com/Jameco/workshop/Howitworks/how-servo-motors-work.html",
+   "motion": null
+  },
+  {
+   "id": "pot",
+   "name": "โพเทนชิโอมิเตอร์",
+   "shape": "cylinder",
+   "size": [
+    0.72,
+    0.72,
+    0.8
+   ],
+   "position": [
+    1.13,
+    0.1,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#3f66b5",
+   "opacity": 1,
+   "explode": [
+    0.0,
+    -1.98,
+    0.0
+   ],
+   "source": "https://www.jameco.com/Jameco/workshop/Howitworks/how-servo-motors-work.html",
+   "motion": null
+  },
+  {
+   "id": "pot_shaft",
+   "name": "โพเทนชิโอมิเตอร์",
+   "shape": "cylinder",
+   "size": [
     0.2,
+    0.2,
+    0.8
+   ],
+   "position": [
+    1.13,
+    0.85,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#d5d8dd",
+   "opacity": 1,
+   "explode": [
+    0.0,
+    -1.98,
+    0.0
+   ],
+   "source": "https://www.jameco.com/Jameco/workshop/Howitworks/how-servo-motors-work.html",
+   "motion": null
+  },
+  {
+   "id": "board",
+   "name": "แผงวงจร",
+   "shape": "box",
+   "size": [
+    4.4,
+    0.16,
+    2.0
+   ],
+   "position": [
+    0,
+    -1.95,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#1f8a55",
+   "opacity": 1,
+   "explode": [
+    0.0,
+    -2.73,
+    0.0
+   ],
+   "source": "https://www.jameco.com/Jameco/workshop/Howitworks/how-servo-motors-work.html",
+   "motion": null
+  },
+  {
+   "id": "chip",
+   "name": "แผงวงจร",
+   "shape": "box",
+   "size": [
+    1.0,
+    0.22,
+    0.9
+   ],
+   "position": [
+    0.5,
+    -1.77,
+    0.2
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#15181d",
+   "opacity": 1,
+   "explode": [
+    0.0,
+    -2.73,
+    0.0
+   ],
+   "source": "https://www.jameco.com/Jameco/workshop/Howitworks/how-servo-motors-work.html",
+   "motion": null
+  },
+  {
+   "id": "caps",
+   "name": "แผงวงจร",
+   "shape": "repeat",
+   "size": [
+    0.14,
+    0.3,
+    3,
+    2,
+    0.42
+   ],
+   "position": [
+    -1.2,
+    -1.72,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#c9a24a",
+   "opacity": 1,
+   "explode": [
+    0.0,
+    -2.73,
+    0.0
+   ],
+   "source": "https://www.jameco.com/Jameco/workshop/Howitworks/how-servo-motors-work.html",
+   "motion": null
+  },
+  {
+   "id": "wire0",
+   "name": "สายสัญญาณ",
+   "shape": "tube",
+   "size": [
+    0.085,
+    [
+     [
+      2.5,
+      -1.58,
+      0
+     ],
+     [
+      3.2,
+      -1.78,
+      0
+     ],
+     [
+      4.943,
+      -2.354,
+      -0.25
+     ],
+     [
+      5.433,
+      -2.463,
+      -0.236
+     ],
+     [
+      5.933,
+      -2.441,
+      -0.222
+     ],
+     [
+      6.411,
+      -2.29,
+      -0.208
+     ],
+     [
+      6.834,
+      -2.021,
+      -0.194
+     ],
+     [
+      7.173,
+      -1.651,
+      -0.181
+     ],
+     [
+      7.404,
+      -1.207,
+      -0.167
+     ],
+     [
+      7.513,
+      -0.717,
+      -0.153
+     ],
+     [
+      7.491,
+      -0.217,
+      -0.139
+     ],
+     [
+      7.34,
+      0.261,
+      -0.125
+     ],
+     [
+      7.071,
+      0.684,
+      -0.111
+     ],
+     [
+      6.701,
+      1.023,
+      -0.097
+     ],
+     [
+      6.257,
+      1.254,
+      -0.083
+     ],
+     [
+      5.767,
+      1.363,
+      -0.069
+     ],
+     [
+      5.267,
+      1.341,
+      -0.056
+     ],
+     [
+      4.789,
+      1.19,
+      -0.042
+     ],
+     [
+      4.366,
+      0.921,
+      -0.028
+     ],
+     [
+      4.027,
+      0.551,
+      -0.014
+     ],
+     [
+      3.796,
+      0.107,
+      0.0
+     ],
+     [
+      3.687,
+      -0.383,
+      0.014
+     ],
+     [
+      3.709,
+      -0.883,
+      0.028
+     ],
+     [
+      3.86,
+      -1.361,
+      0.042
+     ],
+     [
+      4.129,
+      -1.784,
+      0.056
+     ],
+     [
+      4.499,
+      -2.123,
+      0.069
+     ],
+     [
+      4.943,
+      -2.354,
+      0.083
+     ],
+     [
+      5.433,
+      -2.463,
+      0.097
+     ],
+     [
+      5.933,
+      -2.441,
+      0.111
+     ],
+     [
+      6.411,
+      -2.29,
+      0.125
+     ],
+     [
+      6.834,
+      -2.021,
+      0.139
+     ],
+     [
+      7.173,
+      -1.651,
+      0.153
+     ],
+     [
+      7.404,
+      -1.207,
+      0.167
+     ],
+     [
+      7.513,
+      -0.717,
+      0.181
+     ],
+     [
+      7.491,
+      -0.217,
+      0.194
+     ],
+     [
+      7.34,
+      0.261,
+      0.208
+     ],
+     [
+      7.071,
+      0.684,
+      0.222
+     ],
+     [
+      6.701,
+      1.023,
+      0.236
+     ],
+     [
+      6.257,
+      1.254,
+      0.25
+     ],
+     [
+      6.2,
+      -2.38,
+      0.25
+     ],
+     [
+      7.0,
+      -2.58,
+      0.25
+     ]
+    ]
+   ],
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#8a4b22",
+   "opacity": 1,
+   "explode": null,
+   "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
+   "motion": null
+  },
+  {
+   "id": "wire1",
+   "name": "สายสัญญาณ",
+   "shape": "tube",
+   "size": [
+    0.085,
+    [
+     [
+      2.5,
+      -1.75,
+      0
+     ],
+     [
+      3.2,
+      -1.95,
+      0
+     ],
+     [
+      5.001,
+      -2.194,
+      -0.25
+     ],
+     [
+      5.447,
+      -2.293,
+      -0.236
+     ],
+     [
+      5.904,
+      -2.273,
+      -0.222
+     ],
+     [
+      6.34,
+      -2.136,
+      -0.208
+     ],
+     [
+      6.725,
+      -1.891,
+      -0.194
+     ],
+     [
+      7.034,
+      -1.554,
+      -0.181
+     ],
+     [
+      7.244,
+      -1.149,
+      -0.167
+     ],
+     [
+      7.343,
+      -0.703,
+      -0.153
+     ],
+     [
+      7.323,
+      -0.246,
+      -0.139
+     ],
+     [
+      7.186,
+      0.19,
+      -0.125
+     ],
+     [
+      6.941,
+      0.575,
+      -0.111
+     ],
+     [
+      6.604,
+      0.884,
+      -0.097
+     ],
+     [
+      6.199,
+      1.094,
+      -0.083
+     ],
+     [
+      5.753,
+      1.193,
+      -0.069
+     ],
+     [
+      5.296,
+      1.173,
+      -0.056
+     ],
+     [
+      4.86,
+      1.036,
+      -0.042
+     ],
+     [
+      4.475,
+      0.791,
+      -0.028
+     ],
+     [
+      4.166,
+      0.454,
+      -0.014
+     ],
+     [
+      3.956,
+      0.049,
+      0.0
+     ],
+     [
+      3.857,
+      -0.397,
+      0.014
+     ],
+     [
+      3.877,
+      -0.854,
+      0.028
+     ],
+     [
+      4.014,
+      -1.29,
+      0.042
+     ],
+     [
+      4.259,
+      -1.675,
+      0.056
+     ],
+     [
+      4.596,
+      -1.984,
+      0.069
+     ],
+     [
+      5.001,
+      -2.194,
+      0.083
+     ],
+     [
+      5.447,
+      -2.293,
+      0.097
+     ],
+     [
+      5.904,
+      -2.273,
+      0.111
+     ],
+     [
+      6.34,
+      -2.136,
+      0.125
+     ],
+     [
+      6.725,
+      -1.891,
+      0.139
+     ],
+     [
+      7.034,
+      -1.554,
+      0.153
+     ],
+     [
+      7.244,
+      -1.149,
+      0.167
+     ],
+     [
+      7.343,
+      -0.703,
+      0.181
+     ],
+     [
+      7.323,
+      -0.246,
+      0.194
+     ],
+     [
+      7.186,
+      0.19,
+      0.208
+     ],
+     [
+      6.941,
+      0.575,
+      0.222
+     ],
+     [
+      6.604,
+      0.884,
+      0.236
+     ],
+     [
+      6.199,
+      1.094,
+      0.25
+     ],
+     [
+      6.2,
+      -2.55,
+      0.25
+     ],
+     [
+      7.0,
+      -2.75,
+      0.25
+     ]
+    ]
+   ],
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#e03a2a",
+   "opacity": 1,
+   "explode": null,
+   "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
+   "motion": null
+  },
+  {
+   "id": "wire2",
+   "name": "สายสัญญาณ",
+   "shape": "tube",
+   "size": [
+    0.085,
+    [
+     [
+      2.5,
+      -1.92,
+      0
+     ],
+     [
+      3.2,
+      -2.12,
+      0
+     ],
+     [
+      5.06,
+      -2.035,
+      -0.25
+     ],
+     [
+      5.462,
+      -2.124,
+      -0.236
+     ],
+     [
+      5.874,
+      -2.106,
+      -0.222
+     ],
+     [
+      6.268,
+      -1.982,
+      -0.208
+     ],
+     [
+      6.616,
+      -1.76,
+      -0.194
+     ],
+     [
+      6.894,
+      -1.456,
+      -0.181
+     ],
+     [
+      7.085,
+      -1.09,
+      -0.167
+     ],
+     [
+      7.174,
+      -0.688,
+      -0.153
+     ],
+     [
+      7.156,
+      -0.276,
+      -0.139
+     ],
+     [
+      7.032,
+      0.118,
+      -0.125
+     ],
+     [
+      6.81,
+      0.466,
+      -0.111
+     ],
+     [
+      6.506,
+      0.744,
+      -0.097
+     ],
+     [
+      6.14,
+      0.935,
+      -0.083
+     ],
+     [
+      5.738,
+      1.024,
+      -0.069
+     ],
+     [
+      5.326,
+      1.006,
+      -0.056
+     ],
+     [
+      4.932,
+      0.882,
+      -0.042
+     ],
+     [
+      4.584,
+      0.66,
+      -0.028
+     ],
+     [
+      4.306,
+      0.356,
+      -0.014
+     ],
+     [
+      4.115,
+      -0.01,
+      0.0
+     ],
+     [
+      4.026,
+      -0.412,
+      0.014
+     ],
+     [
+      4.044,
+      -0.824,
+      0.028
+     ],
+     [
+      4.168,
+      -1.218,
+      0.042
+     ],
+     [
+      4.39,
+      -1.566,
+      0.056
+     ],
+     [
+      4.694,
+      -1.844,
+      0.069
+     ],
+     [
+      5.06,
+      -2.035,
+      0.083
+     ],
+     [
+      5.462,
+      -2.124,
+      0.097
+     ],
+     [
+      5.874,
+      -2.106,
+      0.111
+     ],
+     [
+      6.268,
+      -1.982,
+      0.125
+     ],
+     [
+      6.616,
+      -1.76,
+      0.139
+     ],
+     [
+      6.894,
+      -1.456,
+      0.153
+     ],
+     [
+      7.085,
+      -1.09,
+      0.167
+     ],
+     [
+      7.174,
+      -0.688,
+      0.181
+     ],
+     [
+      7.156,
+      -0.276,
+      0.194
+     ],
+     [
+      7.032,
+      0.118,
+      0.208
+     ],
+     [
+      6.81,
+      0.466,
+      0.222
+     ],
+     [
+      6.506,
+      0.744,
+      0.236
+     ],
+     [
+      6.14,
+      0.935,
+      0.25
+     ],
+     [
+      6.2,
+      -2.7199999999999998,
+      0.25
+     ],
+     [
+      7.0,
+      -2.92,
+      0.25
+     ]
+    ]
+   ],
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#ffaa1d",
+   "opacity": 1,
+   "explode": null,
+   "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
+   "motion": null
+  },
+  {
+   "id": "tie",
+   "name": "สายสัญญาณ",
+   "shape": "torus",
+   "size": [
+    0.33,
+    0.09
+   ],
+   "position": [
+    3.95,
+    -0.75,
     0
    ],
    "rotation": [
     0,
     90,
-    0
+    60
    ],
-   "color": "#ff9900",
-   "opacity": 1.0,
-   "explode": [
-    0,
-    0,
-    0
-   ],
+   "color": "#e8ebef",
+   "opacity": 1,
+   "explode": null,
    "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
    "motion": null
   },
   {
-   "id": "wire_connector",
-   "name": "หัวต่อสายไฟ",
+   "id": "plug",
+   "name": "หัวเสียบ",
    "shape": "box",
    "size": [
-    0.4,
-    0.6,
-    0.8
+    1.5,
+    0.85,
+    0.6
    ],
    "position": [
-    3.8,
-    -0.3,
-    0
+    7.7,
+    -2.75,
+    0.25
    ],
    "rotation": [
     0,
     0,
     0
    ],
-   "color": "#111111",
-   "opacity": 1.0,
-   "explode": [
+   "color": "#2b3038",
+   "opacity": 1,
+   "explode": null,
+   "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
+   "motion": null
+  },
+  {
+   "id": "plug_pins",
+   "name": "หัวเสียบ",
+   "shape": "repeat",
+   "size": [
+    0.09,
+    0.1,
+    1,
+    3,
+    0.2
+   ],
+   "position": [
+    7.7,
+    -2.29,
+    0.25
+   ],
+   "rotation": [
     0,
     0,
     0
    ],
+   "color": "#c9a24a",
+   "opacity": 1,
+   "explode": null,
    "source": "sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp",
    "motion": null
   }
