@@ -18,7 +18,9 @@ def bad(**change):
 
 def test_valid():
     validate_model(MODEL)
+    validate_model(bad(explode=None))
     validate_model(bad(shape="ring", size=[0.1, 0.1, 6, 0.3]))
+    validate_model(bad(shape="tube", size=[0.1, [[0, 0, 0], [1, 1, 0]]]))
     validate_model(bad(shape="lathe", size=[[0, 0], [1, 0], [0, 2]]))
 
 
@@ -28,7 +30,8 @@ def test_valid():
     bad(shape="repeat", size=[0.1, 1, 1000, 1000, 0.2]),
     bad(shape="ring", size=[0.1, 0.1, 100000, 1]),
     bad(motion={"type": "fly", "axis": "x"}),
-    {**MODEL, "parts": []}, {**MODEL, "parts": [PART, PART]}, {"parts": None}, [],
+    bad(shape="tube", size=[0.1, [[0, 0, 0]]]), bad(shape="tube", size=[0, [[0, 0, 0], [1, 1, 0]]]),
+    {**MODEL, "parts": []}, {**MODEL, "parts": [PART, PART]}, {"parts": None}, [], {**MODEL, "tilt": 90},
 ])
 def test_rejects(model):
     with pytest.raises(ModelError):
