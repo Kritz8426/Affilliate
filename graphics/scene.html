@@ -13,7 +13,7 @@ font-weight:700;border:4px solid #35e0e8;border-radius:24px;background:#10202c}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const W = 1080, H = 1920, CENTER_Y = 780, FIT_H = 900, D = Math.PI / 180;
-let spec, scene, cam, renderer, root, items = [], tags = [];
+let spec, scene, cam, renderer, root, pivot, items = [], tags = [];
 
 function geometry(p) {
   const s = p.size;
@@ -22,6 +22,8 @@ function geometry(p) {
   if (p.shape === 'sphere') return new THREE.SphereGeometry(s[0], 40, 28);
   if (p.shape === 'torus') return new THREE.TorusGeometry(s[0], s[1], 16, 64);
   if (p.shape === 'lathe') return new THREE.LatheGeometry(s.map(q => new THREE.Vector2(q[0], q[1])), 64);
+  if (p.shape === 'tube') return new THREE.TubeGeometry(
+    new THREE.CatmullRomCurve3(s[1].map(q => new THREE.Vector3(...q))), s[1].length * 6, s[0], 10);
   const [r, depth, teeth] = s, outline = new THREE.Shape();   // gear
   for (let i = 0; i < teeth * 4; i++) {
     const a = i / (teeth * 4) * Math.PI * 2, k = (i % 4 < 2) ? r : r * 0.85;
@@ -33,7 +35,7 @@ function geometry(p) {
 function build(p) {
   const group = new THREE.Group(), inner = new THREE.Group();
   const material = new THREE.MeshStandardMaterial({color: p.color, metalness: .25, roughness: .45,
-    transparent: true, opacity: p.opacity});
+    transparent: p.opacity < 1, depthWrite: p.opacity >= 1, opacity: p.opacity});
   const add = (geo, x = 0, y = 0, z = 0) => {
     const mesh = new THREE.Mesh(geo, material); mesh.position.set(x, y, z); inner.add(mesh); return mesh;
   };
@@ -47,7 +49,12 @@ function build(p) {
       const a = i / count * Math.PI * 2;
       add(geo, Math.cos(a) * radius, Math.sin(a) * radius, 0).rotation.x = Math.PI / 2;
     }
-  } else add(geometry(p));
+  } else {
+    const mesh = add(geometry(p));
+    if (p.shape === 'box' && p.opacity < 1)   // ขอบเคสใส ให้เห็นรูปทรง
+      mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry),
+        new THREE.LineBasicMaterial({color: 0xbfc6d0, transparent: true, opacity: .55})));
+  }
   inner.rotation.set(...p.rotation.map(v => v * D));
   group.add(inner);
   group.position.set(...p.position);
@@ -80,11 +87,12 @@ function setup(s) {
   renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
   renderer.setSize(W, H);
   document.body.appendChild(renderer.domElement);
-  root = new THREE.Group(); scene.add(root);
-  items = s.model.parts.map(build);
+  root = new THREE.Group(); pivot = new THREE.Group(); pivot.add(root); scene.add(pivot);
+  items = s.model.parts.filter(p => s.view !== 'explode' || p.explode !== null).map(build);
   items.forEach(it => root.add(it.group));
+  pivot.rotation.x = (s.model.tilt || 0) * D;
   const focused = (s.model.parts.find(p => p.id === s.part) || {}).name;
-  if (s.view === 'focus') items.forEach(it => { if (it.part.name !== focused) it.material.opacity = s.dim === undefined ? .15 : s.dim; });
+  if (s.view === 'focus') items.forEach(it => { if (s.dim !== 1 && it.part.name !== focused) it.material.opacity = s.dim === undefined ? .15 : s.dim; it.material.transparent = true; it.material.depthWrite = it.material.opacity >= 1; });
   if (s.view === 'explode')
     items.forEach(it => it.group.position.add(new THREE.Vector3(...it.part.explode)));
 
@@ -142,7 +150,7 @@ function placeTags() {
 function tick(t) {
   document.getElementById('box').classList.toggle('show', spec.angle !== undefined || t > 0.3);
   if (spec.view === 'flow') return;
-  root.rotation.y = D * (spec.angle !== undefined ? spec.angle : 30 * Math.sin(t * 0.8));
+  pivot.rotation.y = D * (spec.angle !== undefined ? spec.angle : 30 * Math.sin(t * 0.8));
   for (const {part, group} of items) {
     const m = part.motion;
     if (m) group.rotation[m.axis] = m.type === 'spin' ? t * 4 : Math.sin(t * 12) * 0.25;
