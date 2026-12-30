@@ -1,0 +1,617 @@
+{
+ "product_id": "space-s",
+ "approved": false,
+ "parts": [
+  {
+   "id": "pcb",
+   "name": "แผ่นวงจรพิมพ์",
+   "shape": "box",
+   "size": [
+    12.8,
+    8,
+    0.3
+   ],
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#1a2536",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "source": "sg-11134201-7reok-m8qgqcr4fes1f3.webp",
+   "motion": null
+  },
+  {
+   "id": "usb_port",
+   "name": "พอร์ต USB-C",
+   "shape": "box",
+   "size": [
+    2.2,
+    1.8,
+    0.8
+   ],
+   "position": [
+    -5.7,
+    0.2,
+    0.55
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#cbd5e1",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
+   "motion": null
+  },
+  {
+   "id": "pin_base",
+   "name": "ชุดขั้วต่อพิน",
+   "shape": "box",
+   "size": [
+    6.5,
+    1.8,
+    0.7
+   ],
+   "position": [
+    -0.6,
+    -2.6,
+    0.5
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#1f2937",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
+   "motion": null
+  },
+  {
+   "id": "pin_headers",
+   "name": "ชุดขั้วต่อพิน",
+   "shape": "repeat",
+   "size": [
+    0.08,
+    1.2,
+    12,
+    3,
+    0.5
+   ],
+   "position": [
+    -0.6,
+    -2.6,
+    1.2
+   ],
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#d4d4d8",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
+   "motion": null
+  },
+  {
+   "id": "cap1_body",
+   "name": "ตัวเก็บประจุ 1",
+   "shape": "cylinder",
+   "size": [
+    0.8,
+    0.8,
+    1.6
+   ],
+   "position": [
+    -0.1,
+    2.7,
+    0.95
+   ],
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#e2e8f0",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
+   "motion": null
+  },
+  {
+   "id": "cap1_top",
+   "name": "ตัวเก็บประจุ 1",
+   "shape": "cylinder",
+   "size": [
+    0.8,
+    0.8,
+    0.08
+   ],
+   "position": [
+    -0.1,
+    2.7,
+    1.76
+   ],
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#dc2626",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
+   "motion": null
+  },
+  {
+   "id": "cap2_body",
+   "name": "ตัวเก็บประจุ 2",
+   "shape": "cylinder",
+   "size": [
+    0.8,
+    0.8,
+    1.6
+   ],
+   "position": [
+    1.8,
+    2.7,
+    0.95
+   ],
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#e2e8f0",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
+   "motion": null
+  },
+  {
+   "id": "cap2_top",
+   "name": "ตัวเก็บประจุ 2",
+   "shape": "cylinder",
+   "size": [
+    0.8,
+    0.8,
+    0.08
+   ],
+   "position": [
+    1.8,
+    2.7,
+    1.76
+   ],
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#dc2626",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
+   "motion": null
+  },
+  {
+   "id": "mcu",
+   "name": "ไมโครคอนโทรลเลอร์",
+   "shape": "box",
+   "size": [
+    2,
+    2,
+    0.25
+   ],
+   "position": [
+    0,
+    -0.1,
+    0.28
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#1e293b",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
+   "motion": null
+  },
+  {
+   "id": "uart_ic",
+   "name": "ไอซีแปลงสัญญาณ USB",
+   "shape": "box",
+   "size": [
+    1.2,
+    2.2,
+    0.25
+   ],
+   "position": [
+    -2.5,
+    0.2,
+    0.28
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#1e293b",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
+   "motion": null
+  },
+  {
+   "id": "drv_ic1",
+   "name": "ไอซีขับมอเตอร์ 1",
+   "shape": "box",
+   "size": [
+    1.3,
+    1.3,
+    0.25
+   ],
+   "position": [
+    3.7,
+    1.1,
+    0.28
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#1e293b",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
+   "motion": null
+  },
+  {
+   "id": "drv_ic2",
+   "name": "ไอซีขับมอเตอร์ 2",
+   "shape": "box",
+   "size": [
+    1.3,
+    1.3,
+    0.25
+   ],
+   "position": [
+    3.7,
+    -0.6,
+    0.28
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#1e293b",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
+   "motion": null
+  },
+  {
+   "id": "mot_conn1",
+   "name": "ขั้วต่อมอเตอร์ 1",
+   "shape": "box",
+   "size": [
+    0.7,
+    1.1,
+    0.7
+   ],
+   "position": [
+    5.1,
+    1.1,
+    0.5
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#1f2937",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
+   "motion": null
+  },
+  {
+   "id": "mot_conn2",
+   "name": "ขั้วต่อมอเตอร์ 2",
+   "shape": "box",
+   "size": [
+    0.7,
+    1.1,
+    0.7
+   ],
+   "position": [
+    5.1,
+    -0.6,
+    0.5
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#1f2937",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
+   "motion": null
+  },
+  {
+   "id": "sw_b_base",
+   "name": "สวิตช์ SW-B",
+   "shape": "box",
+   "size": [
+    1.1,
+    1.1,
+    0.35
+   ],
+   "position": [
+    -3.4,
+    2.7,
+    0.33
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#9ca3af",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
+   "motion": null
+  },
+  {
+   "id": "sw_b_knob",
+   "name": "สวิตช์ SW-B",
+   "shape": "cylinder",
+   "size": [
+    0.35,
+    0.35,
+    0.25
+   ],
+   "position": [
+    -3.4,
+    2.7,
+    0.55
+   ],
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#e5e7eb",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
+   "motion": null
+  },
+  {
+   "id": "sw_a_base",
+   "name": "สวิตช์ SW-A",
+   "shape": "box",
+   "size": [
+    1.1,
+    1.1,
+    0.35
+   ],
+   "position": [
+    -1.7,
+    2.7,
+    0.33
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#9ca3af",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
+   "motion": null
+  },
+  {
+   "id": "sw_a_knob",
+   "name": "สวิตช์ SW-A",
+   "shape": "cylinder",
+   "size": [
+    0.35,
+    0.35,
+    0.25
+   ],
+   "position": [
+    -1.7,
+    2.7,
+    0.55
+   ],
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#e5e7eb",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
+   "motion": null
+  },
+  {
+   "id": "sw_rst_base",
+   "name": "สวิตช์รีเซ็ต",
+   "shape": "box",
+   "size": [
+    1.1,
+    1.1,
+    0.35
+   ],
+   "position": [
+    3.7,
+    -2.7,
+    0.33
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#9ca3af",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
+   "motion": null
+  },
+  {
+   "id": "sw_rst_knob",
+   "name": "สวิตช์รีเซ็ต",
+   "shape": "cylinder",
+   "size": [
+    0.35,
+    0.35,
+    0.25
+   ],
+   "position": [
+    3.7,
+    -2.7,
+    0.55
+   ],
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#e5e7eb",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
+   "motion": null
+  },
+  {
+   "id": "power_term",
+   "name": "ขั้วต่อไฟเลี้ยง",
+   "shape": "box",
+   "size": [
+    1.1,
+    0.9,
+    0.45
+   ],
+   "position": [
+    3.3,
+    2.7,
+    0.38
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#cbd5e1",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
+   "motion": null
+  }
+ ]
+}
