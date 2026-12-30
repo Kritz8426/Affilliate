@@ -31,6 +31,6 @@
   - sg-11134201-821g0-mhbqeh6va0i099.webp
   - sg-11134201-821f4-mhbqegtxcx6yc5.webp
   - sg-11134201-821dv-mhbqegg8frbh74@resize_w900_nl.webp
-  sources: 
+  sources:
   - https://www.jameco.com/Jameco/workshop/Howitworks/how-servo-motors-work.html
-  used: false
+  used: true
