@@ -10,11 +10,35 @@ const duration = parseFloat(durationStr);
 const fps = parseInt(fpsStr, 10);
 fs.mkdirSync(outDir, { recursive: true });
 
+// รูปสำหรับแปะบนโมเดล: อ่านไม่ได้ = วาดแบบสีเรียบ
+const photo = spec.model?.photo;
+if (photo) {
+  try {
+    const file = new URL("../queue/images/" + encodeURIComponent(path.basename(photo)), import.meta.url);
+    const type = path.extname(photo).slice(1).replace("jpg", "jpeg");
+    spec.photoData = `data:image/${type};base64,${fs.readFileSync(file).toString("base64")}`;
+  } catch (e) {
+    console.warn(`อ่านรูป ${photo} ไม่ได้ ใช้สีเรียบแทน: ${e.message}`);
+  }
+}
+
 const browser = await puppeteer.launch({ args: ["--no-sandbox"] });
 const page = await browser.newPage();
 await page.setViewport({ width: 1080, height: 1920 });
-await page.goto("file://" + path.resolve(new URL(".", import.meta.url).pathname, "scene.html"));
-await page.evaluate((s) => window.__setup(s), spec);
+page.on("console", (msg) => console.log(msg.text()));
+const open = async () => {
+  await page.goto("file://" + path.resolve(new URL(".", import.meta.url).pathname, "scene.html"));
+  await page.evaluate((s) => window.__setup(s), spec);
+  await page.evaluate(() => window.__tick(0));
+};
+try {
+  await open();
+} catch (e) {
+  if (!spec.photoData) throw e;
+  console.warn(`วาดแบบแปะรูปล้ม ใช้สีเรียบแทน: ${e.message}`);
+  delete spec.photoData;
+  await open();
+}
 
 const totalFrames = Math.round(duration * fps);
 for (let i = 0; i < totalFrames; i++) {

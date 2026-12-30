@@ -32,10 +32,39 @@ function geometry(p) {
   return new THREE.ExtrudeGeometry(outline, {depth, bevelEnabled: false}).center();
 }
 
+// แปะรูปสินค้าจริงบนหน้าหน้า: part.crop = [x,y,กว้าง,สูง] เป็นพิกเซลของ model.photo
+// ไม่มีรูปหรือ crop ผิด = คืน null แล้วใช้สีเรียบแทน
+let photo = null;
+function photoMaterial(p) {
+  const c = p.crop;
+  if (!photo || !c) return null;
+  if (!(c.length === 4 && c[0] >= 0 && c[1] >= 0 && c[2] > 0 && c[3] > 0 &&
+        c[0] + c[2] <= photo.width && c[1] + c[3] <= photo.height)) {
+    console.warn('crop ผิด: ' + p.id); return null;
+  }
+  const canvas = document.createElement('canvas');
+  canvas.width = c[2]; canvas.height = c[3];
+  const g = canvas.getContext('2d');
+  if (p.shape === 'cylinder') { g.translate(c[2] / 2, c[3] / 2); g.rotate(-Math.PI / 2); g.translate(-c[2] / 2, -c[3] / 2); }  // UV ฝาทรงกระบอกหมุนไป 90 องศา
+  g.drawImage(photo, c[0], c[1], c[2], c[3], 0, 0, c[2], c[3]);
+  const map = new THREE.CanvasTexture(canvas); map.anisotropy = 8;
+  return new THREE.MeshBasicMaterial({map, transparent: p.opacity < 1, opacity: p.opacity});
+}
+
+function roundedShape(w, h, r) {
+  const s = new THREE.Shape(), x = w / 2, y = h / 2;
+  s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.quadraticCurveTo(x, -y, x, -y + r);
+  s.lineTo(x, y - r); s.quadraticCurveTo(x, y, x - r, y);
+  s.lineTo(-x + r, y); s.quadraticCurveTo(-x, y, -x, y - r);
+  s.lineTo(-x, -y + r); s.quadraticCurveTo(-x, -y, -x + r, -y);
+  return s;
+}
+
 function build(p) {
   const group = new THREE.Group(), inner = new THREE.Group();
   const material = new THREE.MeshStandardMaterial({color: p.color, metalness: .25, roughness: .45,
     transparent: p.opacity < 1, depthWrite: p.opacity >= 1, opacity: p.opacity});
+  const materials = [material];
   const add = (geo, x = 0, y = 0, z = 0) => {
     const mesh = new THREE.Mesh(geo, material); mesh.position.set(x, y, z); inner.add(mesh); return mesh;
   };
@@ -49,8 +78,25 @@ function build(p) {
       const a = i / count * Math.PI * 2;
       add(geo, Math.cos(a) * radius, Math.sin(a) * radius, 0).rotation.x = Math.PI / 2;
     }
+  } else if (p.shape === 'box' && p.round > 0) {   // แผ่นมุมมน เช่น แผงวงจร
+    const [w, ht, d] = p.size, shape = roundedShape(w, ht, Math.min(p.round, w / 2, ht / 2));
+    add(new THREE.ExtrudeGeometry(shape, {depth: d, bevelEnabled: false}), 0, 0, -d / 2);
+    const face = photoMaterial(p);
+    if (face) {
+      const geo = new THREE.ShapeGeometry(shape), pos = geo.attributes.position, uv = geo.attributes.uv;
+      for (let i = 0; i < pos.count; i++) uv.setXY(i, pos.getX(i) / w + .5, pos.getY(i) / ht + .5);
+      const top = new THREE.Mesh(geo, face); top.position.z = d / 2 + .005; inner.add(top);
+      materials.push(face);
+    }
   } else {
     const mesh = add(geometry(p));
+    // box: หน้า +z คือวัสดุช่องที่ 4, cylinder: ฝาบนคือช่องที่ 1
+    const slot = {box: 4, cylinder: 1}[p.shape], face = slot === undefined ? null : photoMaterial(p);
+    if (face) {
+      mesh.material = Array(p.shape === 'box' ? 6 : 3).fill(material);
+      mesh.material[slot] = face;
+      materials.push(face);
+    }
     if (p.shape === 'box' && p.opacity < 1)   // ขอบเคสใส ให้เห็นรูปทรง
       mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry),
         new THREE.LineBasicMaterial({color: 0xbfc6d0, transparent: true, opacity: .55})));
@@ -58,7 +104,7 @@ function build(p) {
   inner.rotation.set(...p.rotation.map(v => v * D));
   group.add(inner);
   group.position.set(...p.position);
-  return {part: p, group, material};
+  return {part: p, group, materials};
 }
 
 function union(list) {
@@ -72,8 +118,13 @@ function el(tag, cls, text, style) {
   return e;
 }
 
-function setup(s) {
+async function setup(s) {
   spec = s;
+  if (s.photoData) {
+    const img = new Image();
+    img.src = s.photoData;
+    try { await img.decode(); photo = img; } catch (e) { console.warn('เปิดรูปไม่ได้ ใช้สีเรียบแทน'); }
+  }
   document.getElementById('box').textContent = s.label || '';
   if (s.view === 'flow') {
     s.steps.forEach((step, i) => {
@@ -92,7 +143,7 @@ function setup(s) {
   items.forEach(it => root.add(it.group));
   pivot.rotation.x = (s.model.tilt || 0) * D;
   const focused = (s.model.parts.find(p => p.id === s.part) || {}).name;
-  if (s.view === 'focus') items.forEach(it => { if (s.dim !== 1 && it.part.name !== focused) it.material.opacity = s.dim === undefined ? .15 : s.dim; it.material.transparent = true; it.material.depthWrite = it.material.opacity >= 1; });
+  if (s.view === 'focus') items.forEach(it => it.materials.forEach(m => { if (s.dim !== 1 && it.part.name !== focused) m.opacity = s.dim === undefined ? .15 : s.dim; m.transparent = true; m.depthWrite = m.opacity >= 1; }));
   if (s.view === 'explode')
     items.forEach(it => it.group.position.add(new THREE.Vector3(...it.part.explode)));
 
