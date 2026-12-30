@@ -1,616 +1,1243 @@
 {
  "product_id": "space-s",
- "approved": true,
+ "approved": false,
+ "photo": "6v.webp",
  "parts": [
   {
    "id": "pcb",
-   "name": "แผ่นวงจรพิมพ์",
+   "name": "แผงวงจร",
    "shape": "box",
    "size": [
     12.8,
-    8,
-    0.3
+    7.89,
+    0.22
    ],
    "position": [
-    0,
-    0,
-    0
+    0.0,
+    -0.0,
+    0.11
    ],
    "rotation": [
     0,
     0,
     0
    ],
-   "color": "#1a2536",
+   "color": "#141a2a",
    "opacity": 1,
    "explode": [
     0,
     0,
     0
    ],
-   "source": "sg-11134201-7reok-m8qgqcr4fes1f3.webp",
-   "motion": null
+   "source": "6v.webp",
+   "motion": null,
+   "round": 0.45,
+   "crop": [
+    520,
+    706,
+    1048,
+    646
+   ]
   },
   {
-   "id": "usb_port",
+   "id": "usb",
    "name": "พอร์ต USB-C",
    "shape": "box",
    "size": [
-    2.2,
-    1.8,
-    0.8
+    1.979,
+    2.247,
+    0.82
    ],
    "position": [
-    -5.7,
-    0.2,
-    0.55
+    -5.557,
+    0.391,
+    0.63
    ],
    "rotation": [
     0,
     0,
     0
    ],
-   "color": "#cbd5e1",
+   "color": "#b9b4aa",
    "opacity": 1,
    "explode": [
     0,
     0,
-    0
+    2.64
    ],
-   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
-   "motion": null
+   "source": "6v.webp",
+   "motion": null,
+   "crop": [
+    508,
+    905,
+    162,
+    184
+   ]
   },
   {
-   "id": "pin_base",
-   "name": "ชุดขั้วต่อพิน",
+   "id": "usb_chip",
+   "name": "ชิปแปลง USB",
    "shape": "box",
    "size": [
-    6.5,
-    1.8,
-    0.7
+    0.928,
+    2.663,
+    0.42
    ],
    "position": [
-    -0.6,
-    -2.6,
-    0.5
+    -2.968,
+    0.305,
+    0.43
    ],
    "rotation": [
     0,
     0,
     0
    ],
-   "color": "#1f2937",
+   "color": "#17181b",
    "opacity": 1,
    "explode": [
     0,
     0,
-    0
+    1.84
    ],
-   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
-   "motion": null
-  },
-  {
-   "id": "pin_headers",
-   "name": "ชุดขั้วต่อพิน",
-   "shape": "repeat",
-   "size": [
-    0.08,
-    1.2,
-    12,
-    3,
-    0.5
-   ],
-   "position": [
-    -0.6,
-    -2.6,
-    1.2
-   ],
-   "rotation": [
-    90,
-    0,
-    0
-   ],
-   "color": "#d4d4d8",
-   "opacity": 1,
-   "explode": [
-    0,
-    0,
-    0
-   ],
-   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
-   "motion": null
-  },
-  {
-   "id": "cap1_body",
-   "name": "ตัวเก็บประจุ 1",
-   "shape": "cylinder",
-   "size": [
-    0.8,
-    0.8,
-    1.6
-   ],
-   "position": [
-    -0.1,
-    2.7,
-    0.95
-   ],
-   "rotation": [
-    90,
-    0,
-    0
-   ],
-   "color": "#e2e8f0",
-   "opacity": 1,
-   "explode": [
-    0,
-    0,
-    0
-   ],
-   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
-   "motion": null
-  },
-  {
-   "id": "cap1_top",
-   "name": "ตัวเก็บประจุ 1",
-   "shape": "cylinder",
-   "size": [
-    0.8,
-    0.8,
-    0.08
-   ],
-   "position": [
-    -0.1,
-    2.7,
-    1.76
-   ],
-   "rotation": [
-    90,
-    0,
-    0
-   ],
-   "color": "#dc2626",
-   "opacity": 1,
-   "explode": [
-    0,
-    0,
-    0
-   ],
-   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
-   "motion": null
-  },
-  {
-   "id": "cap2_body",
-   "name": "ตัวเก็บประจุ 2",
-   "shape": "cylinder",
-   "size": [
-    0.8,
-    0.8,
-    1.6
-   ],
-   "position": [
-    1.8,
-    2.7,
-    0.95
-   ],
-   "rotation": [
-    90,
-    0,
-    0
-   ],
-   "color": "#e2e8f0",
-   "opacity": 1,
-   "explode": [
-    0,
-    0,
-    0
-   ],
-   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
-   "motion": null
-  },
-  {
-   "id": "cap2_top",
-   "name": "ตัวเก็บประจุ 2",
-   "shape": "cylinder",
-   "size": [
-    0.8,
-    0.8,
-    0.08
-   ],
-   "position": [
-    1.8,
-    2.7,
-    1.76
-   ],
-   "rotation": [
-    90,
-    0,
-    0
-   ],
-   "color": "#dc2626",
-   "opacity": 1,
-   "explode": [
-    0,
-    0,
-    0
-   ],
-   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
-   "motion": null
+   "source": "6v.webp",
+   "motion": null,
+   "crop": [
+    763,
+    895,
+    76,
+    218
+   ]
   },
   {
    "id": "mcu",
    "name": "ไมโครคอนโทรลเลอร์",
    "shape": "box",
    "size": [
-    2,
-    2,
-    0.25
+    1.808,
+    1.783,
+    0.3
    ],
    "position": [
-    0,
-    -0.1,
-    0.28
+    -0.037,
+    0.073,
+    0.37
    ],
    "rotation": [
     0,
     0,
     0
    ],
-   "color": "#1e293b",
+   "color": "#17181b",
    "opacity": 1,
    "explode": [
     0,
     0,
-    0
+    1.6
    ],
-   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
-   "motion": null
+   "source": "6v.webp",
+   "motion": null,
+   "crop": [
+    967,
+    950,
+    148,
+    146
+   ]
   },
   {
-   "id": "uart_ic",
-   "name": "ไอซีแปลงสัญญาณ USB",
+   "id": "drv1",
+   "name": "ชิปขับมอเตอร์",
    "shape": "box",
    "size": [
-    1.2,
-    2.2,
-    0.25
+    1.344,
+    1.185,
+    0.3
    ],
    "position": [
-    -2.5,
-    0.2,
-    0.28
+    4.018,
+    1.398,
+    0.37
    ],
    "rotation": [
     0,
     0,
     0
    ],
-   "color": "#1e293b",
+   "color": "#17181b",
    "opacity": 1,
    "explode": [
     0,
     0,
-    0
+    1.6
    ],
-   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
-   "motion": null
+   "source": "6v.webp",
+   "motion": null,
+   "crop": [
+    1318,
+    866,
+    110,
+    97
+   ]
   },
   {
-   "id": "drv_ic1",
-   "name": "ไอซีขับมอเตอร์ 1",
+   "id": "drv2",
+   "name": "ชิปขับมอเตอร์",
    "shape": "box",
    "size": [
-    1.3,
-    1.3,
-    0.25
+    1.344,
+    1.136,
+    0.3
    ],
    "position": [
-    3.7,
-    1.1,
-    0.28
+    4.043,
+    -1.069,
+    0.37
    ],
    "rotation": [
     0,
     0,
     0
    ],
-   "color": "#1e293b",
+   "color": "#17181b",
    "opacity": 1,
    "explode": [
     0,
     0,
-    0
+    1.6
    ],
-   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
-   "motion": null
+   "source": "6v.webp",
+   "motion": null,
+   "crop": [
+    1320,
+    1070,
+    110,
+    93
+   ]
   },
   {
-   "id": "drv_ic2",
-   "name": "ไอซีขับมอเตอร์ 2",
+   "id": "btn0",
+   "name": "ปุ่มกด",
    "shape": "box",
    "size": [
-    1.3,
-    1.3,
-    0.25
-   ],
-   "position": [
-    3.7,
-    -0.6,
-    0.28
-   ],
-   "rotation": [
-    0,
-    0,
-    0
-   ],
-   "color": "#1e293b",
-   "opacity": 1,
-   "explode": [
-    0,
-    0,
-    0
-   ],
-   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
-   "motion": null
-  },
-  {
-   "id": "mot_conn1",
-   "name": "ขั้วต่อมอเตอร์ 1",
-   "shape": "box",
-   "size": [
-    0.7,
-    1.1,
-    0.7
-   ],
-   "position": [
-    5.1,
-    1.1,
-    0.5
-   ],
-   "rotation": [
-    0,
-    0,
-    0
-   ],
-   "color": "#1f2937",
-   "opacity": 1,
-   "explode": [
-    0,
-    0,
-    0
-   ],
-   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
-   "motion": null
-  },
-  {
-   "id": "mot_conn2",
-   "name": "ขั้วต่อมอเตอร์ 2",
-   "shape": "box",
-   "size": [
-    0.7,
-    1.1,
-    0.7
-   ],
-   "position": [
-    5.1,
-    -0.6,
-    0.5
-   ],
-   "rotation": [
-    0,
-    0,
-    0
-   ],
-   "color": "#1f2937",
-   "opacity": 1,
-   "explode": [
-    0,
-    0,
-    0
-   ],
-   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
-   "motion": null
-  },
-  {
-   "id": "sw_b_base",
-   "name": "สวิตช์ SW-B",
-   "shape": "box",
-   "size": [
-    1.1,
-    1.1,
-    0.35
-   ],
-   "position": [
-    -3.4,
-    2.7,
-    0.33
-   ],
-   "rotation": [
-    0,
-    0,
-    0
-   ],
-   "color": "#9ca3af",
-   "opacity": 1,
-   "explode": [
-    0,
-    0,
-    0
-   ],
-   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
-   "motion": null
-  },
-  {
-   "id": "sw_b_knob",
-   "name": "สวิตช์ SW-B",
-   "shape": "cylinder",
-   "size": [
-    0.35,
-    0.35,
-    0.25
-   ],
-   "position": [
-    -3.4,
-    2.7,
-    0.55
-   ],
-   "rotation": [
-    90,
-    0,
-    0
-   ],
-   "color": "#e5e7eb",
-   "opacity": 1,
-   "explode": [
-    0,
-    0,
-    0
-   ],
-   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
-   "motion": null
-  },
-  {
-   "id": "sw_a_base",
-   "name": "สวิตช์ SW-A",
-   "shape": "box",
-   "size": [
-    1.1,
-    1.1,
-    0.35
-   ],
-   "position": [
-    -1.7,
-    2.7,
-    0.33
-   ],
-   "rotation": [
-    0,
-    0,
-    0
-   ],
-   "color": "#9ca3af",
-   "opacity": 1,
-   "explode": [
-    0,
-    0,
-    0
-   ],
-   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
-   "motion": null
-  },
-  {
-   "id": "sw_a_knob",
-   "name": "สวิตช์ SW-A",
-   "shape": "cylinder",
-   "size": [
-    0.35,
-    0.35,
-    0.25
-   ],
-   "position": [
-    -1.7,
-    2.7,
-    0.55
-   ],
-   "rotation": [
-    90,
-    0,
-    0
-   ],
-   "color": "#e5e7eb",
-   "opacity": 1,
-   "explode": [
-    0,
-    0,
-    0
-   ],
-   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
-   "motion": null
-  },
-  {
-   "id": "sw_rst_base",
-   "name": "สวิตช์รีเซ็ต",
-   "shape": "box",
-   "size": [
-    1.1,
-    1.1,
-    0.35
-   ],
-   "position": [
-    3.7,
-    -2.7,
-    0.33
-   ],
-   "rotation": [
-    0,
-    0,
-    0
-   ],
-   "color": "#9ca3af",
-   "opacity": 1,
-   "explode": [
-    0,
-    0,
-    0
-   ],
-   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
-   "motion": null
-  },
-  {
-   "id": "sw_rst_knob",
-   "name": "สวิตช์รีเซ็ต",
-   "shape": "cylinder",
-   "size": [
-    0.35,
-    0.35,
-    0.25
-   ],
-   "position": [
-    3.7,
-    -2.7,
-    0.55
-   ],
-   "rotation": [
-    90,
-    0,
-    0
-   ],
-   "color": "#e5e7eb",
-   "opacity": 1,
-   "explode": [
-    0,
-    0,
-    0
-   ],
-   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
-   "motion": null
-  },
-  {
-   "id": "power_term",
-   "name": "ขั้วต่อไฟเลี้ยง",
-   "shape": "box",
-   "size": [
-    1.1,
-    0.9,
-    0.45
-   ],
-   "position": [
-    3.3,
-    2.7,
+    1.185,
+    0.892,
     0.38
    ],
+   "position": [
+    -3.902,
+    2.986,
+    0.41
+   ],
    "rotation": [
     0,
     0,
     0
    ],
-   "color": "#cbd5e1",
+   "color": "#c7c5bd",
    "opacity": 1,
    "explode": [
     0,
     0,
+    1.76
+   ],
+   "source": "6v.webp",
+   "motion": null,
+   "crop": [
+    676,
+    748,
+    97,
+    73
+   ]
+  },
+  {
+   "id": "knob0",
+   "name": "ปุ่มกด",
+   "shape": "cylinder",
+   "size": [
+    0.318,
+    0.318,
+    0.2
+   ],
+   "position": [
+    -3.902,
+    2.986,
+    0.7
+   ],
+   "rotation": [
+    90,
+    0,
     0
    ],
-   "source": "sg-11134201-7ren9-m8qgqbhwayf453.webp",
+   "color": "#ddd6c0",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    4
+   ],
+   "source": "6v.webp",
+   "motion": null,
+   "crop": [
+    698,
+    758,
+    52,
+    52
+   ]
+  },
+  {
+   "id": "btn1",
+   "name": "ปุ่มกด",
+   "shape": "box",
+   "size": [
+    1.197,
+    0.892,
+    0.38
+   ],
+   "position": [
+    -2.04,
+    2.998,
+    0.41
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#c7c5bd",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    1.76
+   ],
+   "source": "6v.webp",
+   "motion": null,
+   "crop": [
+    828,
+    747,
+    98,
+    73
+   ]
+  },
+  {
+   "id": "knob1",
+   "name": "ปุ่มกด",
+   "shape": "cylinder",
+   "size": [
+    0.318,
+    0.318,
+    0.2
+   ],
+   "position": [
+    -2.04,
+    2.998,
+    0.7
+   ],
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#ddd6c0",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    4
+   ],
+   "source": "6v.webp",
+   "motion": null,
+   "crop": [
+    851,
+    757,
+    52,
+    52
+   ]
+  },
+  {
+   "id": "btn2",
+   "name": "ปุ่มกด",
+   "shape": "box",
+   "size": [
+    1.185,
+    0.904,
+    0.38
+   ],
+   "position": [
+    4.171,
+    -2.858,
+    0.41
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#c7c5bd",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    1.76
+   ],
+   "source": "6v.webp",
+   "motion": null,
+   "crop": [
+    1337,
+    1226,
+    97,
+    74
+   ]
+  },
+  {
+   "id": "knob2",
+   "name": "ปุ่มกด",
+   "shape": "cylinder",
+   "size": [
+    0.318,
+    0.318,
+    0.2
+   ],
+   "position": [
+    4.171,
+    -2.858,
+    0.7
+   ],
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#ddd6c0",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    4
+   ],
+   "source": "6v.webp",
+   "motion": null,
+   "crop": [
+    1359,
+    1237,
+    52,
+    52
+   ]
+  },
+  {
+   "id": "cap0",
+   "name": "ตัวเก็บประจุ",
+   "shape": "cylinder",
+   "size": [
+    0.855,
+    0.855,
+    1.6
+   ],
+   "position": [
+    -0.232,
+    3.041,
+    1.02
+   ],
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#c4c8ce",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    4
+   ],
+   "source": "6v.webp",
+   "motion": null,
+   "crop": [
+    957,
+    702,
+    136,
+    136
+   ]
+  },
+  {
+   "id": "cap1",
+   "name": "ตัวเก็บประจุ",
+   "shape": "cylinder",
+   "size": [
+    0.855,
+    0.855,
+    1.6
+   ],
+   "position": [
+    1.82,
+    3.066,
+    1.02
+   ],
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#c4c8ce",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    4
+   ],
+   "source": "6v.webp",
+   "motion": null,
+   "crop": [
+    1123,
+    700,
+    136,
+    136
+   ]
+  },
+  {
+   "id": "smd0",
+   "name": "ชิ้นส่วนเล็ก",
+   "shape": "box",
+   "size": [
+    0.489,
+    0.22,
+    0.14
+   ],
+   "position": [
+    -3.896,
+    2.052,
+    0.29
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#c9b37a",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    1.28
+   ],
+   "source": "6v.webp",
+   "motion": null,
+   "crop": [
+    705,
+    852,
+    40,
+    18
+   ]
+  },
+  {
+   "id": "smd1",
+   "name": "ชิ้นส่วนเล็ก",
+   "shape": "box",
+   "size": [
+    0.452,
+    0.22,
+    0.14
+   ],
+   "position": [
+    -3.096,
+    2.04,
+    0.29
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#c9b37a",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    1.28
+   ],
+   "source": "6v.webp",
+   "motion": null,
+   "crop": [
+    772,
+    853,
+    37,
+    18
+   ]
+  },
+  {
+   "id": "smd2",
+   "name": "ชิ้นส่วนเล็ก",
+   "shape": "box",
+   "size": [
+    0.452,
+    0.22,
+    0.14
+   ],
+   "position": [
+    -2.302,
+    2.064,
+    0.29
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#c9b37a",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    1.28
+   ],
+   "source": "6v.webp",
+   "motion": null,
+   "crop": [
+    837,
+    851,
+    37,
+    18
+   ]
+  },
+  {
+   "id": "smd3",
+   "name": "ชิ้นส่วนเล็ก",
+   "shape": "box",
+   "size": [
+    0.415,
+    0.208,
+    0.14
+   ],
+   "position": [
+    2.797,
+    1.679,
+    0.29
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#c9b37a",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    1.28
+   ],
+   "source": "6v.webp",
+   "motion": null,
+   "crop": [
+    1256,
+    883,
+    34,
+    17
+   ]
+  },
+  {
+   "id": "smd4",
+   "name": "ชิ้นส่วนเล็ก",
+   "shape": "box",
+   "size": [
+    0.403,
+    0.208,
+    0.14
+   ],
+   "position": [
+    2.803,
+    1.289,
+    0.29
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#c9b37a",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    1.28
+   ],
+   "source": "6v.webp",
+   "motion": null,
+   "crop": [
+    1257,
+    915,
+    33,
+    17
+   ]
+  },
+  {
+   "id": "smd5",
+   "name": "ชิ้นส่วนเล็ก",
+   "shape": "box",
+   "size": [
+    0.415,
+    0.208,
+    0.14
+   ],
+   "position": [
+    2.821,
+    0.421,
+    0.29
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#c9b37a",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    1.28
+   ],
+   "source": "6v.webp",
+   "motion": null,
+   "crop": [
+    1258,
+    986,
+    34,
+    17
+   ]
+  },
+  {
+   "id": "smd6",
+   "name": "ชิ้นส่วนเล็ก",
+   "shape": "box",
+   "size": [
+    0.415,
+    0.208,
+    0.14
+   ],
+   "position": [
+    2.809,
+    0.079,
+    0.29
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#c9b37a",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    1.28
+   ],
+   "source": "6v.webp",
+   "motion": null,
+   "crop": [
+    1257,
+    1014,
+    34,
+    17
+   ]
+  },
+  {
+   "id": "smd7",
+   "name": "ชิ้นส่วนเล็ก",
+   "shape": "box",
+   "size": [
+    0.415,
+    0.208,
+    0.14
+   ],
+   "position": [
+    2.809,
+    -0.336,
+    0.29
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#c9b37a",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    1.28
+   ],
+   "source": "6v.webp",
+   "motion": null,
+   "crop": [
+    1257,
+    1048,
+    34,
+    17
+   ]
+  },
+  {
+   "id": "smd8",
+   "name": "ชิ้นส่วนเล็ก",
+   "shape": "box",
+   "size": [
+    0.427,
+    0.208,
+    0.14
+   ],
+   "position": [
+    2.803,
+    -0.727,
+    0.29
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#c9b37a",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    1.28
+   ],
+   "source": "6v.webp",
+   "motion": null,
+   "crop": [
+    1256,
+    1080,
+    35,
+    17
+   ]
+  },
+  {
+   "id": "smd9",
+   "name": "ชิ้นส่วนเล็ก",
+   "shape": "box",
+   "size": [
+    0.232,
+    0.66,
+    0.14
+   ],
+   "position": [
+    -6.015,
+    2.125,
+    0.29
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#c9b37a",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    1.28
+   ],
+   "source": "6v.webp",
+   "motion": null,
+   "crop": [
+    542,
+    828,
+    19,
+    54
+   ]
+  },
+  {
+   "id": "smd10",
+   "name": "ชิ้นส่วนเล็ก",
+   "shape": "box",
+   "size": [
+    0.244,
+    0.66,
+    0.14
+   ],
+   "position": [
+    -5.496,
+    2.125,
+    0.29
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#c9b37a",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    1.28
+   ],
+   "source": "6v.webp",
+   "motion": null,
+   "crop": [
+    584,
+    828,
+    20,
+    54
+   ]
+  },
+  {
+   "id": "smd11",
+   "name": "ชิ้นส่วนเล็ก",
+   "shape": "box",
+   "size": [
+    0.244,
+    0.66,
+    0.14
+   ],
+   "position": [
+    -4.959,
+    2.125,
+    0.29
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#c9b37a",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    1.28
+   ],
+   "source": "6v.webp",
+   "motion": null,
+   "crop": [
+    628,
+    828,
+    20,
+    54
+   ]
+  },
+  {
+   "id": "smd12",
+   "name": "ชิ้นส่วนเล็ก",
+   "shape": "box",
+   "size": [
+    0.244,
+    0.635,
+    0.14
+   ],
+   "position": [
+    5.35,
+    2.504,
+    0.29
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#c9b37a",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    1.28
+   ],
+   "source": "6v.webp",
+   "motion": null,
+   "crop": [
+    1472,
+    798,
+    20,
+    52
+   ]
+  },
+  {
+   "id": "smd13",
+   "name": "ชิ้นส่วนเล็ก",
+   "shape": "box",
+   "size": [
+    0.256,
+    0.684,
+    0.14
+   ],
+   "position": [
+    5.881,
+    2.504,
+    0.29
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#c9b37a",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    1.28
+   ],
+   "source": "6v.webp",
+   "motion": null,
+   "crop": [
+    1515,
+    796,
+    21,
+    56
+   ]
+  },
+  {
+   "id": "smd14",
+   "name": "ชิ้นส่วนเล็ก",
+   "shape": "box",
+   "size": [
+    0.244,
+    0.66,
+    0.14
+   ],
+   "position": [
+    5.398,
+    -2.333,
+    0.29
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#c9b37a",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    1.28
+   ],
+   "source": "6v.webp",
+   "motion": null,
+   "crop": [
+    1476,
+    1193,
+    20,
+    54
+   ]
+  },
+  {
+   "id": "smd15",
+   "name": "ชิ้นส่วนเล็ก",
+   "shape": "box",
+   "size": [
+    0.256,
+    0.684,
+    0.14
+   ],
+   "position": [
+    5.942,
+    -2.333,
+    0.29
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#c9b37a",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    1.28
+   ],
+   "source": "6v.webp",
+   "motion": null,
+   "crop": [
+    1520,
+    1192,
+    21,
+    56
+   ]
+  },
+  {
+   "id": "header",
+   "name": "ขาต่อเซนเซอร์",
+   "shape": "box",
+   "size": [
+    8.33,
+    2.125,
+    0.5
+   ],
+   "position": [
+    -0.94,
+    -2.76,
+    0.47
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#17181b",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    2.0
+   ],
+   "source": "6v.webp",
+   "motion": null,
+   "crop": [
+    626,
+    1168,
+    682,
+    174
+   ]
+  },
+  {
+   "id": "pins",
+   "name": "ขาต่อเซนเซอร์",
+   "shape": "repeat",
+   "size": [
+    0.075,
+    0.8,
+    12,
+    3,
+    0.695
+   ],
+   "position": [
+    -0.94,
+    -2.76,
+    1.12
+   ],
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#cdbf8f",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    4
+   ],
+   "source": "6v.webp",
+   "motion": null
+  },
+  {
+   "id": "motor0",
+   "name": "ขาต่อมอเตอร์",
+   "shape": "box",
+   "size": [
+    0.684,
+    1.441,
+    0.5
+   ],
+   "position": [
+    5.374,
+    1.148,
+    0.47
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#17181b",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    2.0
+   ],
+   "source": "6v.webp",
+   "motion": null
+  },
+  {
+   "id": "mpin0",
+   "name": "ขาต่อมอเตอร์",
+   "shape": "repeat",
+   "size": [
+    0.075,
+    0.8,
+    1,
+    2,
+    0.65
+   ],
+   "position": [
+    5.374,
+    1.148,
+    1.12
+   ],
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#cdbf8f",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    4
+   ],
+   "source": "6v.webp",
+   "motion": null
+  },
+  {
+   "id": "motor1",
+   "name": "ขาต่อมอเตอร์",
+   "shape": "box",
+   "size": [
+    0.684,
+    1.441,
+    0.5
+   ],
+   "position": [
+    5.374,
+    -0.965,
+    0.47
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#17181b",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    2.0
+   ],
+   "source": "6v.webp",
+   "motion": null
+  },
+  {
+   "id": "mpin1",
+   "name": "ขาต่อมอเตอร์",
+   "shape": "repeat",
+   "size": [
+    0.075,
+    0.8,
+    1,
+    2,
+    0.65
+   ],
+   "position": [
+    5.374,
+    -0.953,
+    1.12
+   ],
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#cdbf8f",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    4
+   ],
+   "source": "6v.webp",
    "motion": null
   }
  ]
