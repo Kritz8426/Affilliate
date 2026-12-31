@@ -111,6 +111,8 @@ def run(root: Path) -> Path:
         with wave.open(str(path), "rb") as w:
             seconds.append(w.getnframes() / w.getframerate())
 
+    print(f"เสียง {sum(seconds):.0f} วินาที จาก {sum(len(s.text) for s in script.scenes)} ตัวอักษร")
+
     for i, scene in enumerate(script.scenes):
         if scene.graphic is not None:
             # กราฟิกเคลื่อนไหว (โมเดลสินค้า 3 มิติ / แผนภาพ) เรนเดอร์ด้วย Node+Three.js

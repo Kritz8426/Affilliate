@@ -11,6 +11,7 @@ from src.sources import QuotaError
 
 CTA = "ใครอยากได้กดที่ตะกร้า"
 MAX_ENGLISH = 0.30
+MAX_CHARS = 650  # รวมทุกฉาก; ค่าประมาณให้เสียงไม่เกิน 60 วินาที ปรับตาม log "เสียง ... วินาที"
 
 
 class ScriptError(Exception):
@@ -67,6 +68,9 @@ def validate(script: Script, model: dict) -> None:
             validate_spec(scene.graphic, model)
         except GraphicsError as exc:
             raise ScriptError(f"กราฟิกฉากไม่ผ่าน: {exc}") from exc
+    length = sum(len(s.text) for s in script.scenes)
+    if length > MAX_CHARS:  # ตรวจก่อนทำเสียง ไม่เสียโควตา TTS
+        raise ScriptError(f"บทยาว {length} ตัวอักษร ต้องไม่เกิน {MAX_CHARS} ให้ตัดเนื้อหาออก")
     allowed = {w.lower() for term in script.english_terms for w in _words(term)}
     for scene in script.scenes:
         _check_language(scene.text, allowed)
@@ -96,7 +100,7 @@ def _prompt(product, docs, model):
         first.setdefault(p["name"], p["id"])
     parts = "\n".join(f"  {pid}: {name}" for name, pid in first.items())
     refs = "\n\n".join(f"[{d.url}]\n{d.text}" for d in docs)
-    return f"""เขียนบทคลิปสั้นแนวเล่าเรื่อง ยาว 45-55 วินาที เกี่ยวกับ {product.name} ใช้ 6-8 ฉาก เสียงผู้ชายเล่าแบบเป็นกันเอง ลงท้าย "ครับ"
+    return f"""เขียนบทคลิปสั้นแนวเล่าเรื่อง ยาว 45-55 วินาที เกี่ยวกับ {product.name} ใช้ 6-8 ฉาก ข้อความพูดรวมทุกฉากไม่เกิน {MAX_CHARS} ตัวอักษร เสียงผู้ชายเล่าแบบเป็นกันเอง ลงท้าย "ครับ"
 โครง 4 ขั้น:
 1) เปิด (5 วินาทีแรก): คำถามชวนสงสัย + ข้อเท็จจริงน่าแปลกใจ หักความเชื่อเดิมได้เฉพาะเมื่อข้อมูลอ้างอิงบอก
 2) เล่าที่มา (ถึงวินาทีที่ 35): เปรียบกับของใกล้ตัว ใส่มุกเบา ๆ ได้
