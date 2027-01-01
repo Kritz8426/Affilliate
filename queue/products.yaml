@@ -50,8 +50,15 @@
   used: true
 - id: vernier-caliper
   name: vernier caliper
-  topic: แก้คำนี้ให้ตรงหมวดสินค้า
+  topic: เครื่องมือวัด
   link: https://shopee.co.th/Voel-%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AD%E0%B8%B4%E0%B9%80%E0%B8%A5%E0%B9%87%E0%B8%81%E0%B8%97%E0%B8%A3%E0%B8%AD%E0%B8%99%E0%B8%B4%E0%B8%81%E0%B8%AA%E0%B9%8C-MTB-0-150%E0%B8%A1%E0%B8%A1.-%E0%B9%84%E0%B8%A1%E0%B9%89%E0%B8%9A%E0%B8%A3%E0%B8%A3%E0%B8%97%E0%B8%B1%E0%B8%94%E0%B8%94%E0%B8%B4%E0%B8%88%E0%B8%B4%E0%B8%95%E0%B8%AD%E0%B8%A5%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%A7%E0%B8%B1%E0%B8%94-vernier-caliper-%E0%B8%84%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%AD%E0%B8%99%E0%B9%84%E0%B8%9F%E0%B9%80%E0%B8%9A%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%A7%E0%B8%B1%E0%B8%94-i.1594900541.50569156649?extraParams=%7B%22display_model_id%22%3A381606528614%2C%22model_selection_logic%22%3A3%7D&image_ids=sg-11134253-825ae-munhgr7dj6dj40&incoming_source=dd
-  image: ใส่ชื่อไฟล์รูปเอง
-  sources: []
+  image: 
+  - sg-11134201-825a0-mu8o7sal41z605@resize_w900_nl.webp
+  - sg-11134201-8257v-ms5ee1bz4qv909.webp
+  - sg-11134201-8259e-msl510ax6hoh0e.webp
+  - th-11134207-81zti-mu8onuo98wld91.webp
+  sources: 
+  - https://www.jet.co.th/content/7396/%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%84%E0%B9%88%E0%B8%B2%E0%B9%80%E0%B8%A7%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B9%80%E0%B8%99%E0%B8%B5%E0%B8%A2%E0%B8%A3%E0%B9%8C%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B9%80%E0%B8%81%E0%B9%87%E0%B8%9A%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2
+  - https://www.sumipol.com/knowledge/what-is-vernier/
+  - https://northpower.co.th/pages/%E0%B9%80%E0%B8%A7%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B9%80%E0%B8%99%E0%B8%B5%E0%B8%A2%E0%B8%A3%E0%B9%8C%E0%B8%84%E0%B8%B2%E0%B8%A5%E0%B8%B4%E0%B8%9B%E0%B9%80%E0%B8%9B%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B9%83%E0%B8%8A%E0%B9%89%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AD%E0%B8%B0%E0%B9%84%E0%B8%A3
   used: false
