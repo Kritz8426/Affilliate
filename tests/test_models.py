@@ -2,7 +2,7 @@ import copy
 
 import pytest
 
-from src.models import ModelError, is_approved, load_model, validate_model
+from src.models import ModelError, center, is_approved, load_model, validate_model
 
 PART = {"id": "body", "name": "ด้ามจับ", "shape": "cylinder", "size": [1, 1, 4],
         "position": [0, 0, 0], "rotation": [0, 0, 0], "color": "#222222",
@@ -48,3 +48,21 @@ def test_broken_file_is_none(tmp_path):
     (tmp_path / "models").mkdir()
     (tmp_path / "models" / "a.json").write_text("{", encoding="utf-8")
     assert load_model(tmp_path, "a") is None
+
+
+OUTLINE = [0.2, [[0, 0], [2, 0], [0, 4]]]
+
+
+def test_outline_finish_guessed():
+    validate_model(bad(shape="outline", size=OUTLINE, finish="metal", guessed=True))
+    assert center(bad(shape="outline", size=OUTLINE)["parts"][0]) == (1, 2, 0)
+
+
+@pytest.mark.parametrize("change", [
+    {"shape": "outline", "size": [0, OUTLINE[1]]}, {"shape": "outline", "size": [0.2, [[0, 0], [1, 1]]]},
+    {"shape": "outline", "size": [0.2, [[0, 0], [1, 1], [2, 2]]]}, {"shape": "outline", "size": [0.2, [[0, 0], [500, 0], [0, 1]]]},
+    {"finish": "gold"}, {"guessed": "yes"},
+])
+def test_rejects_bad_outline(change):
+    with pytest.raises(ModelError):
+        validate_model(bad(**change))

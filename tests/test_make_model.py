@@ -4,6 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 import yaml
+from PIL import Image, ImageDraw
 
 from src import make_model as mm
 from src.models import ModelError
@@ -70,3 +71,41 @@ def test_all_attempts_fail_keeps_old_file(tmp_path, monkeypatch):
     with pytest.raises(ModelError):
         mm.make_model(tmp_path, "a", "", "k")
     assert (tmp_path / "models" / "a.json").read_text(encoding="utf-8") == old
+
+
+def traced(*points):
+    return answer(shape="outline", size=[0.2, [list(p) for p in points]])
+
+
+def photo(tmp_path):  # สี่เหลี่ยมเทาบนพื้นขาว กินพื้นที่ 200-800
+    im = Image.new("RGB", (500, 500), "white")
+    ImageDraw.Draw(im).rectangle((100, 100, 400, 400), fill=(90, 90, 90))
+    im.save(tmp_path / "queue" / "images" / "a.webp")
+
+
+GOOD = ((200, 200), (800, 200), (800, 800), (200, 800))
+POOR = ((200, 200), (400, 200), (400, 400), (200, 400))
+
+
+def test_wrong_outline_is_retried_and_saved_in_model_units(tmp_path, monkeypatch):
+    calls = setup(tmp_path, monkeypatch, traced(*POOR), traced(*GOOD))
+    photo(tmp_path)
+    saved = json.loads(mm.make_model(tmp_path, "a", "", "k").read_text(encoding="utf-8"))
+    assert len(calls) == 2 and "เส้นขอบตรง" in calls[1]["contents"][0]["parts"][0]["text"]
+    assert saved["outline_match"] > 0.9
+    assert saved["parts"][0]["size"][1][0] == [-2.4, 2.4]
+
+
+def test_never_matching_keeps_best_and_cannot_dodge_with_box(tmp_path, monkeypatch):
+    calls = setup(tmp_path, monkeypatch, traced(*POOR), answer(), answer())
+    photo(tmp_path)
+    saved = json.loads(mm.make_model(tmp_path, "a", "", "k").read_text(encoding="utf-8"))
+    assert len(calls) == 3 and saved["parts"][0]["shape"] == "outline"
+
+
+def test_previous_model_is_sent_back_in_image_coordinates(tmp_path, monkeypatch):
+    calls = setup(tmp_path, monkeypatch, traced(*GOOD), traced(*GOOD))
+    photo(tmp_path)
+    mm.make_model(tmp_path, "a", "", "k")
+    mm.make_model(tmp_path, "a", "แก้", "k")
+    assert "[800, 800]" in calls[1]["contents"][0]["parts"][0]["text"]
