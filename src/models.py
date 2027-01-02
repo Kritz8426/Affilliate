@@ -5,6 +5,7 @@ import re
 from pathlib import Path
 
 MAX_PARTS, MAX_ABS, MAX_COPIES = 60, 60, 400
+FINISHES = ("metal", "plastic", "rubber", "glass", "matte")
 SIZE_LENGTH = {"box": 3, "cylinder": 3, "sphere": 1, "torus": 2, "gear": 3, "repeat": 5, "ring": 4}
 
 
@@ -22,10 +23,27 @@ def _numbers(value, length):
         type(n) in (int, float) and math.isfinite(n) and abs(n) <= MAX_ABS for n in value))
 
 
+def _area(points):
+    return abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(points, points[1:] + points[:1]))) / 2
+
+
+def center(part):
+    """จุดกลางชิ้น (outline เก็บพิกัดจริงในเส้นขอบ position จึงเป็นแค่ระยะเลื่อน)"""
+    x, y, z = part["position"]
+    if part["shape"] == "outline":
+        xs, ys = zip(*part["size"][1])
+        x, y = x + (min(xs) + max(xs)) / 2, y + (min(ys) + max(ys)) / 2
+    return x, y, z
+
+
 def _check_size(shape, size):
     if shape == "lathe":
         return (isinstance(size, list) and 2 <= len(size) <= 30
                 and all(_numbers(p, 2) and p[0] >= 0 for p in size) and any(p[0] > 0 for p in size))
+    if shape == "outline":  # [หนา, [[x,y], ...]] เส้นขอบลากตามรูป ดันหนาตามแกน z
+        return (isinstance(size, list) and len(size) == 2 and _numbers(size[:1], 1) and size[0] > 0
+                and isinstance(size[1], list) and 3 <= len(size[1]) <= 80
+                and all(_numbers(p, 2) for p in size[1]) and _area(size[1]) > 0)
     if shape == "tube":  # [รัศมี, [[x,y,z], ...]]
         return (isinstance(size, list) and len(size) == 2 and _numbers(size[:1], 1) and size[0] > 0
                 and isinstance(size[1], list) and 2 <= len(size[1]) <= 60
@@ -68,6 +86,8 @@ def validate_model(model: dict) -> None:
         _need(re.fullmatch(r"#[0-9a-fA-F]{6}", str(part.get("color"))), f"{pid}: color ผิด")
         opacity = part.get("opacity")
         _need(type(opacity) in (int, float) and 0.1 <= opacity <= 1, f"{pid}: opacity ต้อง 0.1-1")
+        _need(part.get("finish") in (None, *FINISHES), f"{pid}: finish ต้องเป็นหนึ่งใน {FINISHES}")
+        _need(type(part.get("guessed", False)) is bool, f"{pid}: guessed ต้องเป็น true/false")
         source = part.get("source")
         _need(isinstance(source, str) and source.strip(), f"{pid}: ต้องระบุ source")
         motion = part.get("motion")
