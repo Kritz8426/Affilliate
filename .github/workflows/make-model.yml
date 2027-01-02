@@ -38,7 +38,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: preview
-          path: out/preview/*.png
+          path: |
+            out/preview/*.png
+            out/preview/*.html
           retention-days: 14
           if-no-files-found: error
       - name: save model
