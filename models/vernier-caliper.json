@@ -3,17 +3,81 @@
  "approved": false,
  "parts": [
   {
-   "id": "main_beam",
-   "name": "คานสเกลหลัก",
-   "shape": "box",
+   "id": "main_body",
+   "name": "ก้านสเกลหลักและปากวัด",
+   "shape": "outline",
    "size": [
-    0.65,
-    6.8,
-    0.1
+    0.03,
+    [
+     [
+      3.136,
+      3.456
+     ],
+     [
+      -2.92,
+      -1.88
+     ],
+     [
+      -3.28,
+      -1.264
+     ],
+     [
+      -3.376,
+      -1.24
+     ],
+     [
+      -3.424,
+      -1.36
+     ],
+     [
+      -3.36,
+      -1.92
+     ],
+     [
+      -3.808,
+      -1.8
+     ],
+     [
+      -3.6,
+      -2.4
+     ],
+     [
+      -3.24,
+      -2.72
+     ],
+     [
+      -2.64,
+      -3.12
+     ],
+     [
+      -2.208,
+      -3.728
+     ],
+     [
+      -3.16,
+      -2.56
+     ],
+     [
+      -3.2,
+      -2.48
+     ],
+     [
+      -3.08,
+      -2.28
+     ],
+     [
+      -2.568,
+      -2.264
+     ],
+     [
+      3.488,
+      3.072
+     ]
+    ]
    ],
    "position": [
-    0.15,
-    0.4,
+    0,
+    0,
     0
    ],
    "rotation": [
@@ -21,115 +85,176 @@
     0,
     0
    ],
-   "color": "#d6dadf",
+   "color": "#d2d7de",
+   "finish": "metal",
    "opacity": 1,
    "explode": [
     0,
     0,
     0
    ],
-   "source": "th-11134207-81zti-mu8onuo98wld91.webp",
-   "motion": null
+   "source": "sg-11134201-8257v-ms5ee1bz4qv909.webp",
+   "motion": null,
+   "guessed": false
   },
   {
-   "id": "depth_blade",
+   "id": "scale_strip",
+   "name": "แถบสเกลวัดขนาด",
+   "shape": "outline",
+   "size": [
+    0.031,
+    [
+     [
+      -0.96,
+      -0.16
+     ],
+     [
+      2.92,
+      3.28
+     ],
+     [
+      3.08,
+      3.104
+     ],
+     [
+      -0.8,
+      -0.336
+     ]
+    ]
+   ],
+   "position": [
+    0,
+    0,
+    0.001
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#f2f4f7",
+   "finish": "matte",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
+    0.02
+   ],
+   "source": "sg-11134201-8257v-ms5ee1bz4qv909.webp",
+   "motion": null,
+   "guessed": false
+  },
+  {
+   "id": "depth_rod",
    "name": "ก้านวัดความลึก",
-   "shape": "box",
+   "shape": "outline",
    "size": [
-    0.12,
-    1.6,
-    0.06
+    0.015,
+    [
+     [
+      3.24,
+      3.36
+     ],
+     [
+      3.744,
+      3.8
+     ],
+     [
+      3.792,
+      3.744
+     ],
+     [
+      3.64,
+      3.616
+     ],
+     [
+      3.296,
+      3.304
+     ]
+    ]
    ],
    "position": [
-    0.35,
-    3.8,
-    -0.02
+    0,
+    0,
+    -0.005
    ],
    "rotation": [
     0,
     0,
     0
    ],
-   "color": "#bcc1c7",
+   "color": "#bcc3cc",
+   "finish": "metal",
    "opacity": 1,
    "explode": [
-    0,
-    0,
-    0
-   ],
-   "source": "th-11134207-81zti-mu8onuo98wld91.webp",
-   "motion": null
-  },
-  {
-   "id": "fixed_ext_jaw",
-   "name": "ปากวัดนอกตัวนิ่ง",
-   "shape": "box",
-   "size": [
-    1.1,
-    1.5,
-    0.1
-   ],
-   "position": [
-    -0.65,
-    -3.0,
-    0
-   ],
-   "rotation": [
-    0,
-    0,
-    -18
-   ],
-   "color": "#cfd4da",
-   "opacity": 1,
-   "explode": [
-    0,
-    0,
-    0
-   ],
-   "source": "th-11134207-81zti-mu8onuo98wld91.webp",
-   "motion": null
-  },
-  {
-   "id": "fixed_int_jaw",
-   "name": "ปากวัดในตัวนิ่ง",
-   "shape": "box",
-   "size": [
-    0.55,
-    0.9,
-    0.1
-   ],
-   "position": [
-    -0.4,
-    -2.1,
-    0
-   ],
-   "rotation": [
-    0,
-    0,
-    25
-   ],
-   "color": "#cfd4da",
-   "opacity": 1,
-   "explode": [
-    0,
-    0,
-    0
-   ],
-   "source": "th-11134207-81zti-mu8onuo98wld91.webp",
-   "motion": null
-  },
-  {
-   "id": "slider_base",
-   "name": "ฐานสไลเดอร์",
-   "shape": "box",
-   "size": [
-    0.85,
-    1.9,
-    0.16
-   ],
-   "position": [
     0.15,
-    -1.3,
+    -0.13,
+    0
+   ],
+   "source": "sg-11134201-8257v-ms5ee1bz4qv909.webp",
+   "motion": null,
+   "guessed": false
+  },
+  {
+   "id": "slider_jaw",
+   "name": "ปากวัดเลื่อน",
+   "shape": "outline",
+   "size": [
+    0.035,
+    [
+     [
+      -3.04,
+      -0.96
+     ],
+     [
+      -2.6,
+      -1.36
+     ],
+     [
+      -1.08,
+      -0.04
+     ],
+     [
+      -0.72,
+      -0.44
+     ],
+     [
+      -1.2,
+      -1.04
+     ],
+     [
+      -2.16,
+      -2.36
+     ],
+     [
+      -2.04,
+      -2.88
+     ],
+     [
+      -1.728,
+      -3.32
+     ],
+     [
+      -2.6,
+      -2.32
+     ],
+     [
+      -2.52,
+      -2.24
+     ],
+     [
+      -2.84,
+      -1.76
+     ],
+     [
+      -2.92,
+      -1.104
+     ]
+    ]
+   ],
+   "position": [
+    0,
+    0,
     0.01
    ],
    "rotation": [
@@ -137,305 +262,453 @@
     0,
     0
    ],
-   "color": "#c4c8ce",
+   "color": "#c6cbd2",
+   "finish": "metal",
    "opacity": 1,
    "explode": [
     0,
     0,
-    0
+    0.06
    ],
-   "source": "th-11134207-81zti-mu8onuo98wld91.webp",
-   "motion": null
+   "source": "sg-11134201-8257v-ms5ee1bz4qv909.webp",
+   "motion": null,
+   "guessed": false
   },
   {
-   "id": "slider_ext_jaw",
-   "name": "ปากวัดนอกตัวเลื่อน",
-   "shape": "box",
+   "id": "thumb_grip",
+   "name": "แป้นเลื่อนลายกันลื่น",
+   "shape": "outline",
    "size": [
-    1.1,
-    1.5,
+    0.04,
+    [
+     [
+      -0.68,
+      -0.72
+     ],
+     [
+      -0.432,
+      -1.008
+     ],
+     [
+      -0.592,
+      -1.376
+     ],
+     [
+      -0.864,
+      -1.24
+     ],
+     [
+      -0.896,
+      -0.96
+     ]
+    ]
+   ],
+   "position": [
+    0,
+    0,
+    0.022
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#949aa3",
+   "finish": "metal",
+   "opacity": 1,
+   "explode": [
+    0,
+    0,
     0.1
    ],
-   "position": [
-    -0.65,
-    -1.9,
-    0.04
-   ],
-   "rotation": [
-    0,
-    0,
-    -18
-   ],
-   "color": "#cfd4da",
-   "opacity": 1,
-   "explode": [
-    0,
-    0,
-    0
-   ],
-   "source": "th-11134207-81zti-mu8onuo98wld91.webp",
-   "motion": null
+   "source": "sg-11134201-8257v-ms5ee1bz4qv909.webp",
+   "motion": null,
+   "guessed": false
   },
   {
-   "id": "slider_int_jaw",
-   "name": "ปากวัดในตัวเลื่อน",
-   "shape": "box",
+   "id": "digital_housing",
+   "name": "กล่องจอแสดงผล",
+   "shape": "outline",
    "size": [
-    0.55,
-    0.9,
-    0.1
+    0.045,
+    [
+     [
+      -2.784,
+      -1.44
+     ],
+     [
+      -1.184,
+      -0.024
+     ],
+     [
+      -1.12,
+      -0.064
+     ],
+     [
+      -0.608,
+      -0.672
+     ],
+     [
+      -0.656,
+      -0.96
+     ],
+     [
+      -0.864,
+      -1.2
+     ],
+     [
+      -0.96,
+      -1.28
+     ],
+     [
+      -2.112,
+      -2.304
+     ],
+     [
+      -2.176,
+      -2.256
+     ],
+     [
+      -2.832,
+      -1.488
+     ]
+    ]
    ],
    "position": [
-    -0.4,
-    -0.7,
-    0.04
+    0,
+    0,
+    0.025
    ],
    "rotation": [
     0,
     0,
-    25
+    0
    ],
-   "color": "#cfd4da",
+   "color": "#e0e3e8",
+   "finish": "plastic",
    "opacity": 1,
    "explode": [
     0,
     0,
-    0
+    0.12
    ],
-   "source": "th-11134207-81zti-mu8onuo98wld91.webp",
-   "motion": null
+   "source": "sg-11134201-8257v-ms5ee1bz4qv909.webp",
+   "motion": null,
+   "guessed": false
   },
   {
-   "id": "display_housing",
-   "name": "เรือนหน้าจอดิจิทัล",
-   "shape": "box",
+   "id": "battery_cover",
+   "name": "ฝาครอบแบตเตอรี่",
+   "shape": "outline",
    "size": [
-    1.5,
-    1.6,
-    0.28
+    0.048,
+    [
+     [
+      -1.44,
+      -0.28
+     ],
+     [
+      -1.152,
+      -0.544
+     ],
+     [
+      -1.456,
+      -0.896
+     ],
+     [
+      -1.744,
+      -0.64
+     ]
+    ]
    ],
    "position": [
-    0.35,
-    -1.3,
-    0.2
+    0,
+    0,
+    0.027
    ],
    "rotation": [
     0,
     0,
     0
    ],
-   "color": "#eceff2",
+   "color": "#d2d6dc",
+   "finish": "plastic",
    "opacity": 1,
    "explode": [
-    0,
-    0,
-    0
+    0.05,
+    -0.05,
+    0.18
    ],
-   "source": "th-11134207-81zti-mu8onuo98wld91.webp",
-   "motion": null
+   "source": "sg-11134201-8257v-ms5ee1bz4qv909.webp",
+   "motion": null,
+   "guessed": false
   },
   {
-   "id": "display_bezel",
-   "name": "กรอบจอแสดงผล",
-   "shape": "box",
+   "id": "lcd_bezel",
+   "name": "กรอบหน้าจอ",
+   "shape": "outline",
    "size": [
-    1.3,
-    1.0,
-    0.04
+    0.046,
+    [
+     [
+      -2.672,
+      -1.584
+     ],
+     [
+      -1.36,
+      -0.424
+     ],
+     [
+      -1.024,
+      -0.808
+     ],
+     [
+      -2.336,
+      -1.968
+     ]
+    ]
    ],
    "position": [
-    0.35,
-    -1.3,
-    0.35
+    0,
+    0,
+    0.026
    ],
    "rotation": [
     0,
     0,
     0
    ],
-   "color": "#202225",
+   "color": "#202428",
+   "finish": "plastic",
    "opacity": 1,
    "explode": [
     0,
     0,
-    0
+    0.16
    ],
-   "source": "th-11134207-81zti-mu8onuo98wld91.webp",
-   "motion": null
+   "source": "sg-11134201-8257v-ms5ee1bz4qv909.webp",
+   "motion": null,
+   "guessed": false
   },
   {
    "id": "lcd_screen",
-   "name": "หน้าจอแอลซีดี",
-   "shape": "box",
+   "name": "หน้าจอแสดงผล LCD",
+   "shape": "outline",
    "size": [
-    1.0,
-    0.6,
-    0.02
+    0.047,
+    [
+     [
+      -2.56,
+      -1.648
+     ],
+     [
+      -1.456,
+      -0.664
+     ],
+     [
+      -1.2,
+      -0.96
+     ],
+     [
+      -2.304,
+      -1.936
+     ]
+    ]
    ],
    "position": [
-    0.3,
-    -1.25,
-    0.38
+    0,
+    0,
+    0.0265
    ],
    "rotation": [
     0,
     0,
     0
    ],
-   "color": "#a8b5a0",
+   "color": "#a4ada1",
+   "finish": "glass",
    "opacity": 1,
    "explode": [
     0,
     0,
-    0
+    0.2
    ],
-   "source": "th-11134207-81zti-mu8onuo98wld91.webp",
-   "motion": null
+   "source": "sg-11134201-8257v-ms5ee1bz4qv909.webp",
+   "motion": null,
+   "guessed": false
   },
   {
    "id": "btn_unit",
-   "name": "ปุ่มสลับหน่วย",
-   "shape": "box",
+   "name": "ปุ่มเปลี่ยนหน่วย",
+   "shape": "outline",
    "size": [
-    0.22,
-    0.09,
-    0.05
+    0.049,
+    [
+     [
+      -2.032,
+      -0.88
+     ],
+     [
+      -1.872,
+      -0.736
+     ],
+     [
+      -1.816,
+      -0.8
+     ],
+     [
+      -1.976,
+      -0.944
+     ]
+    ]
    ],
    "position": [
-    0.35,
-    -0.9,
-    0.37
+    0,
+    0,
+    0.027
    ],
    "rotation": [
     0,
     0,
     0
    ],
-   "color": "#1976d2",
+   "color": "#1c64be",
+   "finish": "plastic",
    "opacity": 1,
    "explode": [
     0,
     0,
-    0
+    0.22
    ],
-   "source": "th-11134207-81zti-mu8onuo98wld91.webp",
-   "motion": null
+   "source": "sg-11134201-8257v-ms5ee1bz4qv909.webp",
+   "motion": null,
+   "guessed": false
   },
   {
    "id": "btn_power",
    "name": "ปุ่มเปิดปิด",
-   "shape": "box",
+   "shape": "outline",
    "size": [
-    0.22,
-    0.09,
-    0.05
+    0.049,
+    [
+     [
+      -1.856,
+      -1.72
+     ],
+     [
+      -1.728,
+      -1.608
+     ],
+     [
+      -1.664,
+      -1.68
+     ],
+     [
+      -1.792,
+      -1.792
+     ]
+    ]
    ],
    "position": [
-    0.08,
-    -1.7,
-    0.37
+    0,
+    0,
+    0.027
    ],
    "rotation": [
     0,
     0,
     0
    ],
-   "color": "#d32f2f",
+   "color": "#d62a2a",
+   "finish": "plastic",
    "opacity": 1,
    "explode": [
     0,
     0,
-    0
+    0.22
    ],
-   "source": "th-11134207-81zti-mu8onuo98wld91.webp",
-   "motion": null
+   "source": "sg-11134201-8257v-ms5ee1bz4qv909.webp",
+   "motion": null,
+   "guessed": false
   },
   {
    "id": "btn_zero",
    "name": "ปุ่มเซ็ตศูนย์",
-   "shape": "box",
+   "shape": "outline",
    "size": [
-    0.24,
-    0.09,
-    0.05
+    0.049,
+    [
+     [
+      -1.616,
+      -1.504
+     ],
+     [
+      -1.456,
+      -1.36
+     ],
+     [
+      -1.392,
+      -1.432
+     ],
+     [
+      -1.552,
+      -1.576
+     ]
+    ]
    ],
    "position": [
-    0.62,
-    -1.7,
-    0.37
+    0,
+    0,
+    0.027
    ],
    "rotation": [
     0,
     0,
     0
    ],
-   "color": "#e2b616",
+   "color": "#c4d62b",
+   "finish": "plastic",
    "opacity": 1,
    "explode": [
     0,
     0,
-    0
+    0.22
    ],
-   "source": "th-11134207-81zti-mu8onuo98wld91.webp",
-   "motion": null
+   "source": "sg-11134201-8257v-ms5ee1bz4qv909.webp",
+   "motion": null,
+   "guessed": false
   },
   {
-   "id": "thumb_rest",
-   "name": "แป้นดันนิ้วโป้ง",
-   "shape": "cylinder",
-   "size": [
-    0.18,
-    0.18,
-    0.25
-   ],
-   "position": [
-    1.05,
-    -2.1,
-    0.12
-   ],
-   "rotation": [
-    90,
-    0,
-    0
-   ],
-   "color": "#9ca3af",
-   "opacity": 1,
-   "explode": [
-    0,
-    0,
-    0
-   ],
-   "source": "th-11134207-81zti-mu8onuo98wld91.webp",
-   "motion": null
-  },
-  {
-   "id": "locking_screw",
+   "id": "lock_screw",
    "name": "สกรูล็อคตำแหน่ง",
    "shape": "cylinder",
    "size": [
-    0.1,
-    0.1,
-    0.35
+    0.018,
+    0.018,
+    0.035
    ],
    "position": [
-    0.75,
-    -0.4,
-    0.15
+    -1.36,
+    0.04,
+    0.025
    ],
    "rotation": [
     0,
     0,
-    45
+    48
    ],
-   "color": "#78808a",
+   "color": "#8b939c",
+   "finish": "metal",
    "opacity": 1,
    "explode": [
-    0,
-    0,
-    0
+    -0.06,
+    0.07,
+    0.14
    ],
-   "source": "th-11134207-81zti-mu8onuo98wld91.webp",
-   "motion": null
+   "source": "sg-11134201-8257v-ms5ee1bz4qv909.webp",
+   "motion": null,
+   "guessed": false
   }
- ]
+ ],
+ "outline_match": 0.71
 }
