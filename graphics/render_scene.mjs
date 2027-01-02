@@ -8,6 +8,7 @@ const [, , specPath, outDir, durationStr, fpsStr] = process.argv;
 const spec = JSON.parse(fs.readFileSync(specPath, "utf-8"));
 const duration = parseFloat(durationStr);
 const fps = parseInt(fpsStr, 10);
+spec.duration = duration;  // ฉากทั้งตัวหมุนครบรอบพอดีกับความยาวฉาก
 fs.mkdirSync(outDir, { recursive: true });
 
 // รูปสำหรับแปะบนโมเดล: อ่านไม่ได้ = วาดแบบสีเรียบ

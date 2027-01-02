@@ -15,8 +15,18 @@ font-weight:700;border:4px solid #35e0e8;border-radius:24px;background:#10202c}
 const W = 1080, H = 1920, CENTER_Y = 780, FIT_H = 900, D = Math.PI / 180;
 let spec, scene, cam, renderer, root, pivot, items = [], tags = [];
 
+// ค่า PBR ตามชนิดผิว ไม่ระบุ = ค่าเดิมของโมเดลรุ่นก่อน
+const FINISH = {metal: [.85, .32], plastic: [.05, .45], rubber: [0, .9], glass: [0, .08], matte: [0, .85]};
+
 function geometry(p) {
   const s = p.size;
+  if (p.shape === 'outline') {   // เส้นขอบลากตามรูป ลบมุมเล็กน้อยให้ขอบจับแสง โดยไม่ให้ใหญ่เกินเส้น
+    const [depth, points] = s, b = Math.min(.04, depth / 4);
+    const outline = new THREE.Shape(points.map(q => new THREE.Vector2(q[0], q[1])));
+    const geo = new THREE.ExtrudeGeometry(outline, {depth: depth - 2 * b, bevelThickness: b, bevelSize: b,
+      bevelOffset: -b, bevelSegments: 2});
+    return geo.translate(0, 0, b - depth / 2);
+  }
   if (p.shape === 'box') return new THREE.BoxGeometry(s[0], s[1], s[2]);
   if (p.shape === 'cylinder') return new THREE.CylinderGeometry(s[0], s[1], s[2], 48);
   if (p.shape === 'sphere') return new THREE.SphereGeometry(s[0], 40, 28);
@@ -47,8 +57,8 @@ function photoMaterial(p) {
   const g = canvas.getContext('2d');
   if (p.shape === 'cylinder') { g.translate(c[2] / 2, c[3] / 2); g.rotate(-Math.PI / 2); g.translate(-c[2] / 2, -c[3] / 2); }  // UV ฝาทรงกระบอกหมุนไป 90 องศา
   g.drawImage(photo, c[0], c[1], c[2], c[3], 0, 0, c[2], c[3]);
-  const map = new THREE.CanvasTexture(canvas); map.anisotropy = 8;
-  return new THREE.MeshBasicMaterial({map, transparent: p.opacity < 1, opacity: p.opacity});
+  const map = new THREE.CanvasTexture(canvas); map.anisotropy = 8; map.encoding = THREE.sRGBEncoding;
+  return new THREE.MeshBasicMaterial({map, transparent: p.opacity < 1, opacity: p.opacity, toneMapped: false});
 }
 
 function roundedShape(w, h, r) {
@@ -62,7 +72,8 @@ function roundedShape(w, h, r) {
 
 function build(p) {
   const group = new THREE.Group(), inner = new THREE.Group();
-  const material = new THREE.MeshStandardMaterial({color: p.color, metalness: .25, roughness: .45,
+  const [metalness, roughness] = FINISH[p.finish] || [.25, .45];
+  const material = new THREE.MeshStandardMaterial({color: new THREE.Color(p.color).convertSRGBToLinear(), metalness, roughness,
     transparent: p.opacity < 1, depthWrite: p.opacity >= 1, opacity: p.opacity});
   const materials = [material];
   const add = (geo, x = 0, y = 0, z = 0) => {
@@ -104,6 +115,14 @@ function build(p) {
   inner.rotation.set(...p.rotation.map(v => v * D));
   group.add(inner);
   group.position.set(...p.position);
+  if (p.shape === 'outline') {   // ย้ายจุดหมุนมากลางชิ้น ให้ spin/swing หมุนรอบตัวเอง
+    const geo = inner.children[0].geometry;
+    geo.computeBoundingBox();
+    const c = geo.boundingBox.getCenter(new THREE.Vector3());
+    geo.translate(-c.x, -c.y, 0);
+    group.position.add(new THREE.Vector3(c.x, c.y, 0));
+  }
+  inner.traverse(o => { if (o.isMesh) { o.castShadow = p.opacity >= 1; o.receiveShadow = true; } });
   return {part: p, group, materials};
 }
 
@@ -116,6 +135,38 @@ function el(tag, cls, text, style) {
   e.className = cls; e.textContent = text; Object.assign(e.style, style);
   document.body.appendChild(e);
   return e;
+}
+
+// ห้องสตูดิโอสร้างด้วยโค้ด ให้ผิวโลหะมีอะไรสะท้อน ไม่ต้องใช้ไฟล์รูป
+function studio() {
+  const room = new THREE.Scene();
+  room.background = new THREE.Color(0x3a404c);
+  for (const [x, y, z, w, h, i] of [[0, 9, 0, 10, 10, 2.2], [-9, 2, 3, 6, 8, 1.2], [9, 3, -2, 4, 8, .9], [0, 2, 9, 12, 3, .7], [0, 2, -9, 8, 4, 1]]) {
+    const panel = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
+      new THREE.MeshBasicMaterial({color: new THREE.Color(i, i, i), side: THREE.DoubleSide}));
+    panel.position.set(x, y, z); panel.lookAt(0, 0, 0); room.add(panel);
+  }
+  return new THREE.PMREMGenerator(renderer).fromScene(room, .04).texture;
+}
+
+// แสงหลัก + พื้นรับเงา ขนาดตามโมเดล
+function lights(size) {
+  const radius = size.length() / 2;
+  const key = new THREE.DirectionalLight(0xffffff, 1.1);
+  key.position.set(1, 2, 1.6).normalize().multiplyScalar(radius * 4);
+  key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024);
+  key.shadow.bias = -.0005;
+  key.shadow.normalBias = .02;
+  Object.assign(key.shadow.camera, {left: -radius * 2, right: radius * 2, top: radius * 2, bottom: -radius * 2,
+    near: radius, far: radius * 8});
+  scene.add(key);
+  const rim = new THREE.DirectionalLight(0x66ccff, .5); rim.position.set(-5, 2, -3); scene.add(rim);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(radius * 20, radius * 20), new THREE.ShadowMaterial({opacity: .5}));
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.y = -size.y / 2 - radius * .08;
+  floor.receiveShadow = true;
+  scene.add(floor);
 }
 
 async function setup(s) {
@@ -137,6 +188,11 @@ async function setup(s) {
   cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 500);
   renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
   renderer.setSize(W, H);
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  scene.environment = studio();
   document.body.appendChild(renderer.domElement);
   root = new THREE.Group(); pivot = new THREE.Group(); pivot.add(root); scene.add(pivot);
   items = s.model.parts.filter(p => s.view !== 'explode' || p.explode !== null).map(build);
@@ -147,13 +203,10 @@ async function setup(s) {
   if (s.view === 'explode')
     items.forEach(it => it.group.position.add(new THREE.Vector3(...it.part.explode)));
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x556688, 1.1));
-  const key = new THREE.DirectionalLight(0xffffff, 1.0); key.position.set(3, 4, 6); scene.add(key);
-  const rim = new THREE.DirectionalLight(0x66ccff, .9); rim.position.set(-5, 2, -3); scene.add(rim);
-
   // จัดกล้องให้โมเดลพอดีกรอบ ไม่ว่าโมเดลจะใหญ่หรือเล็ก
   const bounds = new THREE.Box3().setFromObject(root), size = bounds.getSize(new THREE.Vector3());
   root.position.sub(bounds.getCenter(new THREE.Vector3()));
+  lights(size);
   const labelled = s.view === 'explode' || s.view === 'focus';
   const fitW = labelled ? 440 : 800, tan = Math.tan(cam.fov / 2 * D);
   let span = Math.max(size.x, size.z), tall = size.y;
@@ -166,7 +219,9 @@ async function setup(s) {
     span = Math.max(part.x, part.z);
   }
   const dist = Math.max(tall * H / FIT_H, span * W / fitW / cam.aspect) / (2 * tan) + span / 2;
-  cam.position.set(target.x, target.y, dist);
+  const lift = 12 * D;   // มองก้มเล็กน้อย ให้เห็นเงาบนพื้น
+  cam.position.set(target.x, target.y + dist * Math.sin(lift), dist * Math.cos(lift));
+  cam.lookAt(target.x, target.y, 0);
   cam.setViewOffset(W, H, labelled ? W / 2 - 340 : 0, H / 2 - CENTER_Y, W, H);
 
   if (!labelled) return;
@@ -178,7 +233,9 @@ async function setup(s) {
     const line = document.createElementNS(svg.namespaceURI, 'path');
     line.setAttribute('stroke', '#35e0e8'); line.setAttribute('stroke-width', 3); line.setAttribute('fill', 'none');
     svg.appendChild(line);
-    return {parts: items.filter(it => it.part.name === name), line, div: el('div', 'tag', name, {left: '660px'})};
+    const parts = items.filter(it => it.part.name === name);
+    const text = parts.some(it => it.part.guessed) ? name + ' (เดา)' : name;   // บอกตรง ๆ ว่าชิ้นไหน AI เดา
+    return {parts, line, div: el('div', 'tag', text, {left: '660px'})};
   });
 }
 
@@ -201,7 +258,9 @@ function placeTags() {
 function tick(t) {
   document.getElementById('box').classList.toggle('show', spec.angle !== undefined || t > 0.3);
   if (spec.view === 'flow') return;
-  pivot.rotation.y = D * (spec.angle !== undefined ? spec.angle : 30 * Math.sin(t * 0.8));
+  // ฉากทั้งตัว หมุนครบ 360 องศาหนึ่งรอบต่อฉาก  ฉากมีป้ายชื่อแค่ส่ายเบา ๆ ให้ป้ายอ่านทัน
+  const turn = spec.view === 'whole' ? 360 * t / (spec.duration || 8) : 30 * Math.sin(t * 0.8);
+  pivot.rotation.y = D * (spec.angle !== undefined ? spec.angle : turn);
   for (const {part, group} of items) {
     const m = part.motion;
     if (m) group.rotation[m.axis] = m.type === 'spin' ? t * 4 : Math.sin(t * 12) * 0.25;
@@ -211,5 +270,19 @@ function tick(t) {
 }
 window.__setup = setup;
 window.__tick = tick;
+
+// ไฟล์ตรวจโมเดล (src.preview ฝัง window.SPEC มา): ย่อให้พอดีจอ แล้วลากหมุนได้ 360
+if (window.SPEC) (async () => {
+  const fit = () => { document.body.style.zoom = Math.min(innerWidth / W, innerHeight / H); };
+  addEventListener('resize', fit); fit();
+  await setup(window.SPEC);
+  let yaw = 35, x = null;
+  const draw = () => { spec.angle = yaw; tick(0); };
+  renderer.domElement.style.touchAction = 'none';
+  renderer.domElement.onpointerdown = e => { x = e.clientX; e.target.setPointerCapture(e.pointerId); };
+  renderer.domElement.onpointerup = renderer.domElement.onpointercancel = () => { x = null; };
+  renderer.domElement.onpointermove = e => { if (x !== null) { yaw += (e.clientX - x) / 2; x = e.clientX; draw(); } };
+  draw();
+})();
 </script>
 </body></html>
